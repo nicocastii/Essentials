@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: Living Room1.ma
-//Last modified: Sun, Oct 25, 2026 11:38:33 PM
+//Last modified: Sun, Nov 08, 2026 07:09:38 PM
 //Codeset: 1252
 file -rdi 1 -ns "Sofa1" -rfn "Sofa1RN" -op "v=0;p=17" -typ "mayaAscii" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Sofa1.ma";
 file -rdi 1 -ns "Potted_Plant1" -rfn "Potted_Plant1RN" -op "v=0;" -typ "mayaAscii"
@@ -12,7 +12,8 @@ requires maya "2027";
 requires -nodeType "materialxStack" -nodeType "MaterialXSurfaceShader" -dataType "MxDocumentStackData"
 		 "LookdevXMaya" "2.2.0";
 requires "stereoCamera" "10.0";
-requires "mtoa" "5.6.2";
+requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiAreaLight"
+		 -nodeType "aiImagerDenoiserOidn" "mtoa" "5.6.2";
 requires -nodeType "UsdDefaultSettings" -dataType "pxrUsdStageData" "mayaUsdPlugin" "0.37.0";
 requires "stereoCamera" "10.0";
 currentUnit -l centimeter -a degree -t film;
@@ -21,19 +22,19 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26200)";
-fileInfo "UUID" "C160A2AA-4E44-C1C9-0B9D-87BA4B5FB2DE";
+fileInfo "UUID" "4C37807A-4DB5-937D-CA73-A6820CB95571";
 file -r -ns "workspace" -dr 1 -rfn "workspaceRN" -op "v=0;p=17" -typ "mel" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/workspace.mel";
 createNode transform -s -n "persp";
 	rename -uid "2F1F7466-463E-F03E-2FEE-68B554F5D147";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 21.119268468739218 10.064200066769121 24.773306966184428 ;
-	setAttr ".r" -type "double3" -12.600000000006744 44.799999999999926 1.1205911256248e-15 ;
+	setAttr ".t" -type "double3" 19.637047888820806 19.367583117583294 20.786492132643321 ;
+	setAttr ".r" -type "double3" -29.400000000001899 41.19999999999979 0 ;
 	setAttr ".rpt" -type "double3" 1.9798403568650086e-18 -7.9124280691997597e-18 -2.2854038802530276e-17 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "457FDB2C-41A7-B234-0F2F-FE95C969A266";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999979;
-	setAttr ".coi" 35.438693992592377;
+	setAttr ".coi" 34.412495592604017;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
@@ -190,13 +191,13 @@ createNode mesh -n "WallShape1" -p "Wall1";
 	setAttr ".gtag[4].gtagcmp" -type "componentList" 1 "f[4]";
 	setAttr ".gtag[5].gtagnm" -type "string" "top";
 	setAttr ".gtag[5].gtagcmp" -type "componentList" 1 "f[1]";
-	setAttr ".pv" -type "double2" 0.086176514625549316 0.14228054694831371 ;
+	setAttr ".pv" -type "double2" 1.2449570341873617 1.1156468565689597 ;
 	setAttr ".uvst[0].uvsn" -type "string" "map1";
-	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.062797189 0.048763242
-		 0.10955584 0.048763242 0.062797189 0.095521897 0.10955584 0.095521897 0.062797189
-		 0.14228055 0.10955584 0.14228055 0.062797189 0.1890392 0.10955584 0.1890392 0.062797189
-		 0.23579785 0.10955584 0.23579785 0.15631449 0.048763242 0.15631449 0.095521897 0.016038537
-		 0.048763242 0.016038537 0.095521897;
+	setAttr -s 14 ".uvst[0].uvsp[0:13]" -type "float2" 0.98835516 0.089239523
+		 1.50155878 0.089239523 0.98835516 0.60244322 1.50155878 0.60244322 0.98835516 1.11564696
+		 1.50155878 1.11564696 0.98835516 1.62885058 1.50155878 1.62885058 0.98835516 2.14205408
+		 1.50155878 2.14205408 2.01476264 0.089239523 2.01476264 0.60244322 0.47515151 0.089239523
+		 0.47515151 0.60244322;
 	setAttr ".cuvs" -type "string" "map1";
 	setAttr ".dcc" -type "string" "Ambient+Diffuse";
 	setAttr ".covm[0]"  0 1 1;
@@ -279,7 +280,7 @@ createNode mesh -n "WallShape2" -p "Wall2";
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
 createNode transform -n "pCube4";
 	rename -uid "A8CEBBBA-4FCA-6B4F-C9C4-80B3BB65488F";
-	setAttr ".t" -type "double3" 0.39192263790840753 1.1451383767260643 4.305441072598378 ;
+	setAttr ".t" -type "double3" 0.39192263790840753 1.1451383767260643 4.1023356982198003 ;
 	setAttr ".s" -type "double3" 10.493318354348643 0.1544859851075128 0.26470843649222642 ;
 createNode mesh -n "pCubeShape4" -p "pCube4";
 	rename -uid "3C821083-4EEF-9316-3D98-B48E9F664DFE";
@@ -328,14 +329,13 @@ createNode mesh -n "pCubeShape4" -p "pCube4";
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "pCube38";
+createNode transform -n "Floor";
 	rename -uid "40A544F4-4244-B9CF-22DB-AF9C77D471F7";
 	setAttr ".rp" -type "double3" 0.82425255219688021 1.1582838900972607 -0.072772829484910873 ;
 	setAttr ".sp" -type "double3" 0.82425255219688021 1.1582838900972607 -0.072772829484910873 ;
-createNode mesh -n "pCube38Shape" -p "pCube38";
+createNode mesh -n "FloorShape" -p "Floor";
 	rename -uid "4C8F235C-4077-D6AC-43BD-9AB9B9AE6A8B";
 	setAttr -k off ".v";
-	setAttr -s 2 ".iog[0].og";
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
 	setAttr ".pv" -type "double2" 0.63596022999640445 0.87818046911799574 ;
@@ -344,7 +344,7 @@ createNode mesh -n "pCube38Shape" -p "pCube38";
 	setAttr ".dcc" -type "string" "Ambient+Diffuse";
 	setAttr ".covm[0]"  0 1 1;
 	setAttr ".cdvm[0]"  0 1 1;
-createNode mesh -n "polySurfaceShape2" -p "pCube38";
+createNode mesh -n "polySurfaceShape2" -p "Floor";
 	rename -uid "EFBC01E1-4312-1A37-CA02-D3882AE5DFEE";
 	setAttr -k off ".v";
 	setAttr ".io" yes;
@@ -1122,7 +1122,6 @@ createNode transform -n "pCube68";
 createNode mesh -n "pCube68Shape" -p "pCube68";
 	rename -uid "96264862-42AE-AB26-CE93-1E98EDAC35F4";
 	setAttr -k off ".v";
-	setAttr -s 2 ".iog[0].og";
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
 	setAttr ".pv" -type "double2" 0.37268882244825363 0.88442157242207275 ;
@@ -1458,7 +1457,6 @@ createNode transform -n "pCube83";
 createNode mesh -n "pCube83Shape" -p "pCube83";
 	rename -uid "5F708170-4E1B-12C6-ADBB-F9BBB63C2C95";
 	setAttr -k off ".v";
-	setAttr -s 2 ".iog[0].og";
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
 	setAttr ".pv" -type "double2" 0.37857657889633933 0.14999334833916067 ;
@@ -1628,7 +1626,6 @@ createNode transform -n "pCube124";
 createNode mesh -n "pCube124Shape" -p "pCube124";
 	rename -uid "E6A9C516-40F4-E024-8E30-FC9A5CCCA739";
 	setAttr -k off ".v";
-	setAttr -s 2 ".iog[0].og";
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
 	setAttr ".pv" -type "double2" 0.41407824118889991 0.15345931554295433 ;
@@ -2786,7 +2783,6 @@ createNode transform -n "pCube126";
 createNode mesh -n "pCube126Shape" -p "pCube126";
 	rename -uid "ECDDBFF0-451A-7557-AB26-2EB74773FF73";
 	setAttr -k off ".v";
-	setAttr -s 2 ".iog[0].og";
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
 	setAttr ".pv" -type "double2" 0.42783603072166443 0.90041047334671021 ;
@@ -2977,7 +2973,6 @@ createNode transform -n "Sofa1:polySurface4";
 createNode mesh -n "Sofa1:polySurface3Shape" -p "Sofa1:polySurface4";
 	rename -uid "F4D9D7B7-4D6C-7371-5921-9F929C031990";
 	setAttr -k off ".v";
-	setAttr -s 2 ".iog[0].og";
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
 	setAttr ".pv" -type "double2" 0.071634814143180847 0.41326530277729034 ;
@@ -4142,8 +4137,23 @@ createNode materialxStack -n "materialXStackShape1" -p "materialXStack1";
 	rename -uid "AAF2A8CC-4264-05A6-CE1C-8C8EABBA7B14";
 	setAttr -k off ".v";
 	setAttr ".docs" -type "string" "[\n    {\n        \"document\": \"AAABTHicdZBBCsIwEEX3OcUwB7AWV0KSbly76QEkpKkG0iQkrdTbGzGptehm4PPgzZ+hzTwYuKsQtbMM690eG07oIEYVtDDzGh2OCNIZF6IXUjFMI8orcgJA4xT6lMGKIZGcaoTx4T853kSnAoJ1nepUz/B8umSEUK09ZX/2tRtfwT9VC3wJk1JbP43fxUqRv+22Z7zLVZsN6VHV8ilOnvpccPw=\",\n        \"name\": \"document1\"\n    },\n    {\n        \"document\": \"AAABTHicdZBBCsIwEEX3OcUwB7AWV0KSbly76QEkpKkG0iQkrdTbGzGptehm4PPgzZ+hzTwYuKsQtbMM690eG07oIEYVtDDzGh2OCNIZF6IXUjFMI8orcgJA4xT6lMGKIZGcaoTx4T853kSnAoJ1nepUz/B8umSEUK09ZX/2tRtfwT9VC3wJk1JbP43fxUqRv+22Z7zLVZsN6VHV8ilOnvpccPw=\",\n        \"name\": \"document2\"\n    }\n]\n";
+createNode transform -n "aiAreaLight1";
+	rename -uid "A29A7492-459A-042D-E07F-83A3964EBBE0";
+	setAttr ".t" -type "double3" 8.6634426397042272 8.2314497716730237 -0.89083107351638979 ;
+	setAttr ".r" -type "double3" -14.999999999999993 89.999999999999986 0 ;
+createNode aiAreaLight -n "aiAreaLightShape1" -p "aiAreaLight1";
+	rename -uid "24D18B86-4C64-5AFF-E033-3591DE6B1511";
+	addAttr -ci true -h true -sn "aal" -ln "attributeAliasList" -dt "attributeAlias";
+	setAttr -k off ".v";
+	setAttr ".csh" no;
+	setAttr ".rcsh" no;
+	setAttr ".ai_exposure" 5;
+	setAttr ".ai_samples" 3;
+	setAttr ".ai_spread" 0.80000001192092896;
+	setAttr ".ai_translator" -type "string" "quad";
+	setAttr ".aal" -type "attributeAlias" 4 "exposure" "aiExposure" "normalize" "aiNormalize" ;
 createNode fosterParent -n "Sofa1RNfosterParent1";
-	rename -uid "2D6C39E6-4D3A-84E5-1115-008AE1E86284";
+	rename -uid "AEBEC371-4A06-325C-265C-FA8744F47B4F";
 createNode transform -n "Sofa1:transform2" -p "Sofa1RNfosterParent1";
 	rename -uid "5892F329-44A9-4CAD-E6AF-5A94501C589D";
 	setAttr ".v" no;
@@ -4151,7 +4161,7 @@ createNode transform -n "Sofa1:transform1" -p "Sofa1RNfosterParent1";
 	rename -uid "0CC512F8-482A-0925-E368-4799148F6149";
 	setAttr ".v" no;
 createNode fosterParent -n "Potted_Plant1RNfosterParent1";
-	rename -uid "8E7CC4C2-4407-FDCB-6161-5FABC6693498";
+	rename -uid "D9DBAA36-4EC1-8170-681C-28A02712CBB0";
 createNode mesh -n "Potted_Plant1:polySurfaceShape1" -p "Potted_Plant1RNfosterParent1";
 	rename -uid "9F08551C-4AEC-4E69-E109-B9B281F2329B";
 	setAttr -k off ".v";
@@ -4568,9 +4578,9 @@ createNode mesh -n "Potted_Plant1:polySurfaceShape1" -p "Potted_Plant1RNfosterPa
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "85F61F9E-4DCC-EF40-16A5-E49A202490B0";
-	setAttr -s 7 ".lnk";
-	setAttr -s 7 ".slnk";
+	rename -uid "4B3628BA-4182-13A0-90F6-3CB00AA2B5A6";
+	setAttr -s 12 ".lnk";
+	setAttr -s 12 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	rename -uid "3E839537-4EF4-C798-9854-E5A3AB7B20B9";
 	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
@@ -4578,16 +4588,16 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "404ED478-4C70-23B5-1816-8C979FFF01B1";
+	rename -uid "B7F4ED16-4C16-C680-3FE0-F6B8CBBF9A55";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "3C984146-4073-C7DD-44EC-0C91A4E7F760";
+	rename -uid "F74565C3-4338-0AD2-FA9D-819E11E189D5";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "B92DD87F-42F4-E5C7-E115-10BAF39A0EB5";
+	rename -uid "CCE096E5-4F9B-951F-76A4-F9A67C36277E";
 createNode displayLayer -n "defaultLayer";
 	rename -uid "89FE8401-4CC7-502C-F862-9CAB15A35508";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "4B1185FD-469D-5C8A-B1E5-BC895E8B3B6B";
+	rename -uid "57451667-46A8-E911-EDA9-0A9AFCFC7786";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "21D1253F-44D8-5230-020A-C6965EA934D0";
 	setAttr ".g" yes;
@@ -4661,7 +4671,7 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
 		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 1\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 16384\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
 		+ "            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n"
-		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1117\n            -height 702\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
+		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 766\n            -height 423\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
 		+ "        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"ToggledOutliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"ToggledOutliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 1\n            -showReferenceMembers 1\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n            -autoExpand 0\n            -showDagOnly 1\n"
 		+ "            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -isSet 0\n            -isSetMember 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n            -highlightSecondary 0\n"
 		+ "            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            -renderFilterIndex 0\n            -selectionOrder \"chronological\" \n            -expandAttribute 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"Outliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"Outliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n"
@@ -4687,10 +4697,12 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Stereo\")) -mbv $menusOkayInPanels  $panelName;\n{ string $editorName = ($panelName+\"Editor\");\n            stereoCameraView -e \n                -camera \"|persp\" \n                -useInteractiveMode 0\n                -displayLights \"default\" \n                -displayAppearance \"smoothShaded\" \n                -activeOnly 0\n                -ignorePanZoom 0\n                -wireframeOnShaded 0\n                -headsUpDisplay 1\n                -holdOuts 1\n                -selectionHiliteDisplay 1\n                -useDefaultMaterial 0\n                -bufferMode \"double\" \n                -twoSidedLighting 0\n                -backfaceCulling 0\n                -xray 0\n                -jointXray 0\n                -activeComponentsXray 0\n                -displayTextures 0\n                -smoothWireframe 0\n                -lineWidth 1\n                -textureAnisotropic 0\n                -textureHilight 1\n                -textureSampling 2\n"
 		+ "                -textureDisplay \"modulate\" \n                -textureMaxSize 16384\n                -fogging 0\n                -fogSource \"fragment\" \n                -fogMode \"linear\" \n                -fogStart 0\n                -fogEnd 100\n                -fogDensity 0.1\n                -fogColor 0.5 0.5 0.5 1 \n                -depthOfFieldPreview 1\n                -maxConstantTransparency 1\n                -objectFilterShowInHUD 1\n                -isFiltered 0\n                -colorResolution 4 4 \n                -bumpResolution 4 4 \n                -textureCompression 0\n                -transparencyAlgorithm \"frontAndBackCull\" \n                -transpInShadows 0\n                -cullingOverride \"none\" \n                -lowQualityLighting 0\n                -maximumNumHardwareLights 0\n                -occlusionCulling 0\n                -shadingModel 0\n                -useBaseRenderer 0\n                -useReducedRenderer 0\n                -smallObjectCulling 0\n                -smallObjectThreshold -1 \n                -interactiveDisableShadows 0\n"
 		+ "                -interactiveBackFaceCull 0\n                -sortTransparent 1\n                -controllers 1\n                -nurbsCurves 1\n                -nurbsSurfaces 1\n                -polymeshes 1\n                -subdivSurfaces 1\n                -planes 1\n                -lights 1\n                -cameras 1\n                -controlVertices 1\n                -hulls 1\n                -grid 1\n                -imagePlane 1\n                -joints 1\n                -ikHandles 1\n                -deformers 1\n                -dynamics 1\n                -particleInstancers 1\n                -fluids 1\n                -hairSystems 1\n                -follicles 1\n                -nCloths 1\n                -nParticles 1\n                -nRigids 1\n                -dynamicConstraints 1\n                -locators 1\n                -manipulators 1\n                -pluginShapes 1\n                -dimensions 1\n                -handles 1\n                -pivots 1\n                -textures 1\n                -strokes 1\n                -motionTrails 1\n"
-		+ "                -clipGhosts 1\n                -bluePencil 1\n                -greasePencils 0\n                -excludeObjectPreset \"All\" \n                -shadows 0\n                -captureSequenceNumber -1\n                -width 0\n                -height 0\n                -sceneRenderFilter 0\n                -displayMode \"centerEye\" \n                -viewColor 0 0 0 1 \n                -useCustomBackground 1\n                $editorName;\n            stereoCameraView -e -viewSelected 0 $editorName;\n            stereoCameraView -e \n                -pluginObjects \"gpuCacheDisplayFilter\" 1 \n                -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n                $editorName; };\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"\"\n"
-		+ "\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
-		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1117\\n    -height 702\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
-		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1117\\n    -height 702\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "                -clipGhosts 1\n                -bluePencil 1\n                -greasePencils 0\n                -excludeObjectPreset \"All\" \n                -shadows 0\n                -captureSequenceNumber -1\n                -width 0\n                -height 0\n                -sceneRenderFilter 0\n                -displayMode \"centerEye\" \n                -viewColor 0 0 0 1 \n                -useCustomBackground 1\n                $editorName;\n            stereoCameraView -e -viewSelected 0 $editorName;\n            stereoCameraView -e \n                -pluginObjects \"gpuCacheDisplayFilter\" 1 \n                -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n                $editorName; };\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"Outliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"Outliner\")) -mbv $menusOkayInPanels  $panelName;\n"
+		+ "\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 1\n            -showReferenceMembers 1\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n"
+		+ "            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -isSet 0\n            -isSetMember 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            -renderFilterIndex 0\n            -selectionOrder \"chronological\" \n            -expandAttribute 0\n"
+		+ "            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
+		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 766\\n    -height 423\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 766\\n    -height 423\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
 		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
 	setAttr ".st" 3;
 createNode script -n "sceneConfigurationScriptNode";
@@ -4772,6 +4784,22 @@ createNode reference -n "Sofa1RN";
 		2 "Sofa1:polySmartBevel1" "manipMatrix" " -type \"matrix\" 1 0 0 0 0 1 0 0 0 0 1 0 13.00093502523828981 0 0 1"
 		
 		2 "Sofa1:polySmartBevel1" "defaultGroupId" " 419"
+		3 "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.worldMatrix" "Sofa1:polySmartBevel1.manipMatrix" 
+		""
+		3 "Sofa1:polyBevel1.output" "Sofa1:polySmartBevel1.inputPolymesh" ""
+		3 "Sofa1:groupId23.groupId" "Sofa1:polySmartBevel1.defaultGroupId" ""
+		3 "Sofa1:polySmartBevel1.output" "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.inMesh" 
+		""
+		3 "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.instObjGroups.objectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "Sofa1:groupId23.groupId" "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.instObjGroups.objectGroups[0].objectGroupId" 
+		""
+		3 ":initialShadingGroup.memberWireframeColor" "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.instObjGroups.objectGroups[0].objectGrpColor" 
+		""
+		3 "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.worldMatrix" "Sofa1:polyBevel1.manipMatrix" 
+		""
+		3 "Sofa1:groupParts1.outputGeometry" "Sofa1:polyBevel1.inputPolymesh" ""
+		3 "Sofa1:groupId23.message" ":initialShadingGroup.groupNodes" "-na"
 		3 "|Sofa1RNfosterParent1|Sofa1:transform1|Sofa1:SofaBase.instObjGroups.objectGroups[0]" 
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "Sofa1:groupId22.groupId" "|Sofa1RNfosterParent1|Sofa1:transform1|Sofa1:SofaBase.instObjGroups.objectGroups[0].objectGroupId" 
@@ -4782,25 +4810,9 @@ createNode reference -n "Sofa1RN";
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "Sofa1:groupId16.groupId" "|Sofa1RNfosterParent1|Sofa1:transform1|Sofa1:SofaBase.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
 		""
-		3 "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.worldMatrix" "Sofa1:polyBevel1.manipMatrix" 
-		""
-		3 "Sofa1:groupParts1.outputGeometry" "Sofa1:polyBevel1.inputPolymesh" ""
-		3 "Sofa1:polySmartBevel1.output" "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.inMesh" 
-		""
-		3 "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.instObjGroups.objectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "Sofa1:groupId23.groupId" "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.instObjGroups.objectGroups[0].objectGroupId" 
-		""
-		3 ":initialShadingGroup.memberWireframeColor" "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.instObjGroups.objectGroups[0].objectGrpColor" 
-		""
-		3 "|Sofa1RNfosterParent1|Sofa1:transform2|Sofa1:SofaTop.worldMatrix" "Sofa1:polySmartBevel1.manipMatrix" 
-		""
-		3 "Sofa1:polyBevel1.output" "Sofa1:polySmartBevel1.inputPolymesh" ""
-		3 "Sofa1:groupId23.groupId" "Sofa1:polySmartBevel1.defaultGroupId" ""
 		3 "Sofa1:groupId23.groupId" "Sofa1:groupParts1.groupId" ""
 		3 "|Sofa1:polySurface3|Sofa1:polySurfaceShape1.outMesh" "Sofa1:groupParts1.inputGeometry" 
 		""
-		3 "Sofa1:groupId23.message" ":initialShadingGroup.groupNodes" "-na"
 		3 "Sofa1:groupId22.message" ":initialShadingGroup.groupNodes" "-na";
 	setAttr ".ptag" -type "string" "";
 lockNode -l 1 ;
@@ -4954,24 +4966,10 @@ createNode polyMapCut -n "polyMapCut5";
 	rename -uid "8F744703-4665-816F-6947-91B91B1CF63A";
 	setAttr ".uopa" yes;
 	setAttr ".ics" -type "componentList" 1 "e[122]";
-createNode groupId -n "groupId243";
-	rename -uid "D832E3B8-47A8-EB5D-183F-C587D13094C0";
-	setAttr ".ihi" 0;
-createNode groupParts -n "groupParts2";
-	rename -uid "21496BD6-4DA5-1499-C2E2-E286D06D8F16";
-	setAttr ".ihi" 0;
-	setAttr ".ic" -type "componentList" 1 "f[0:191]";
 createNode polyMapCut -n "polyMapCut9";
 	rename -uid "DCC852E8-47D8-7C27-0C58-D59850205B33";
 	setAttr ".uopa" yes;
 	setAttr ".ics" -type "componentList" 8 "e[6]" "e[16]" "e[30]" "e[43]" "e[53]" "e[67]" "e[72]" "e[99]";
-createNode groupId -n "groupId244";
-	rename -uid "391DA33A-41DE-8B20-0036-45A956BF05C3";
-	setAttr ".ihi" 0;
-createNode groupParts -n "groupParts3";
-	rename -uid "C4EEE89F-44BC-2DF4-86FA-A6814D6232B5";
-	setAttr ".ihi" 0;
-	setAttr ".ic" -type "componentList" 1 "f[0:53]";
 createNode polyMapCut -n "polyMapCut10";
 	rename -uid "7BD54222-4B31-34B4-F05A-279067442E2E";
 	setAttr ".uopa" yes;
@@ -5022,13 +5020,6 @@ createNode polyMapCut -n "polyMapCut11";
 	rename -uid "10E05BE2-4263-5F92-5F1D-D1B3E01E47A6";
 	setAttr ".uopa" yes;
 	setAttr ".ics" -type "componentList" 3 "e[0]" "e[3]" "e[10:11]";
-createNode groupId -n "groupId245";
-	rename -uid "091F1190-4C33-B842-DCE5-2CB62172272E";
-	setAttr ".ihi" 0;
-createNode groupParts -n "groupParts4";
-	rename -uid "CBCC4AD9-4CC6-2F6E-A192-F2AA036EFF97";
-	setAttr ".ihi" 0;
-	setAttr ".ic" -type "componentList" 1 "f[0:29]";
 createNode polyMapCut -n "polyMapCut12";
 	rename -uid "A22A7A78-4191-05CD-C18B-54A84CDB4CA2";
 	setAttr ".uopa" yes;
@@ -5112,13 +5103,6 @@ createNode polyAutoProj -n "polyAutoProj5";
 	setAttr ".s" -type "double3" 3.5352743864059448 3.5352743864059448 3.5352743864059448 ;
 	setAttr ".ps" 0.20000000298023224;
 	setAttr ".dl" yes;
-createNode groupId -n "groupId246";
-	rename -uid "1C08496D-4633-EB84-CF2A-E9A8F7372BC6";
-	setAttr ".ihi" 0;
-createNode groupParts -n "groupParts5";
-	rename -uid "61DC7381-447B-0615-EBC4-DBA2137A6D28";
-	setAttr ".ihi" 0;
-	setAttr ".ic" -type "componentList" 1 "f[0:239]";
 createNode polyTweakUV -n "polyTweakUV5";
 	rename -uid "A1716AAA-4D9A-4A0A-8065-E997A57FA847";
 	setAttr ".uopa" yes;
@@ -5852,13 +5836,6 @@ createNode polyAutoProj -n "polyAutoProj9";
 	setAttr ".s" -type "double3" 3.8201990127563477 3.8201990127563477 3.8201990127563477 ;
 	setAttr ".ps" 0.20000000298023224;
 	setAttr ".dl" yes;
-createNode groupId -n "groupId247";
-	rename -uid "D1CA3B49-4F1A-0258-A03B-728B925ADA34";
-	setAttr ".ihi" 0;
-createNode groupParts -n "groupParts6";
-	rename -uid "3728BBF8-424E-DFBB-2A15-9C929632B848";
-	setAttr ".ihi" 0;
-	setAttr ".ic" -type "componentList" 1 "f[0:41]";
 createNode polyTweakUV -n "polyTweakUV13";
 	rename -uid "5C333FE2-48E8-E6A0-6D78-BBA10407B2E0";
 	setAttr ".uopa" yes;
@@ -5919,7 +5896,7 @@ createNode reference -n "Potted_Plant1RN";
 	setAttr ".ed" -type "dataReferenceEdits" 
 		"Potted_Plant1RN"
 		"Potted_Plant1RN" 0
-		"Potted_Plant1RN" 311
+		"Potted_Plant1RN" 19
 		0 "|Potted_Plant1RNfosterParent1|Potted_Plant1:polySurfaceShape1" "|Potted_Plant1:Pot" 
 		"-s -r "
 		2 "|Potted_Plant1:Pot" "translate" " -type \"double3\" -2.68167680835075295 3.46352181633623468 -2.85415640193865272"
@@ -5934,731 +5911,41 @@ createNode reference -n "Potted_Plant1RN";
 		
 		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvPivot" 
 		" -type \"double2\" 0.37011361122131348 0.52323028445243835"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints" 
-		" -s 62"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[0]" 
-		" -type \"float2\" 0.27830570999999998 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[1]" 
-		" -type \"float2\" 0.28758639000000003 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[2]" 
-		" -type \"float2\" 0.29686700999999999 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[3]" 
-		" -type \"float2\" 0.30614757999999997 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[4]" 
-		" -type \"float2\" 0.31542819999999999 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[5]" 
-		" -type \"float2\" 0.32470887999999998 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[6]" 
-		" -type \"float2\" 0.33398944000000003 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[7]" 
-		" -type \"float2\" 0.34327012000000001 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[8]" 
-		" -type \"float2\" 0.3525508 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[9]" 
-		" -type \"float2\" 0.36183143000000001 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[10]" 
-		" -type \"float2\" 0.37111199 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[11]" 
-		" -type \"float2\" 0.38039266999999999 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[12]" 
-		" -type \"float2\" 0.38967334999999997 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[13]" 
-		" -type \"float2\" 0.39895391000000002 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[14]" 
-		" -type \"float2\" 0.40823453999999998 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[15]" 
-		" -type \"float2\" 0.41751527999999999 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[16]" 
-		" -type \"float2\" 0.42679595999999997 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[17]" 
-		" -type \"float2\" 0.43607652000000002 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[18]" 
-		" -type \"float2\" 0.44535713999999998 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[19]" 
-		" -type \"float2\" 0.45463783000000002 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[20]" 
-		" -type \"float2\" 0.46391839000000001 0.53071404"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[21]" 
-		" -type \"float2\" 0.27830570999999998 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[22]" 
-		" -type \"float2\" 0.28758639000000003 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[23]" 
-		" -type \"float2\" 0.29686700999999999 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[24]" 
-		" -type \"float2\" 0.30614757999999997 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[25]" 
-		" -type \"float2\" 0.31542819999999999 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[26]" 
-		" -type \"float2\" 0.32470887999999998 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[27]" 
-		" -type \"float2\" 0.33398944000000003 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[28]" 
-		" -type \"float2\" 0.34327012000000001 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[29]" 
-		" -type \"float2\" 0.3525508 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[30]" 
-		" -type \"float2\" 0.36183143000000001 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[31]" 
-		" -type \"float2\" 0.37111199 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[32]" 
-		" -type \"float2\" 0.38039266999999999 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[33]" 
-		" -type \"float2\" 0.38967334999999997 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[34]" 
-		" -type \"float2\" 0.39895391000000002 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[35]" 
-		" -type \"float2\" 0.40823453999999998 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[36]" 
-		" -type \"float2\" 0.41751527999999999 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[37]" 
-		" -type \"float2\" 0.42679595999999997 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[38]" 
-		" -type \"float2\" 0.43607652000000002 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[39]" 
-		" -type \"float2\" 0.44535713999999998 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[40]" 
-		" -type \"float2\" 0.45463783000000002 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[41]" 
-		" -type \"float2\" 0.46391839000000001 0.53999472000000004"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[42]" 
-		" -type \"float2\" 0.28294598999999998 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[43]" 
-		" -type \"float2\" 0.29222667000000002 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[44]" 
-		" -type \"float2\" 0.30150728999999998 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[45]" 
-		" -type \"float2\" 0.31078792 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[46]" 
-		" -type \"float2\" 0.32006854000000001 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[47]" 
-		" -type \"float2\" 0.32934922 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[48]" 
-		" -type \"float2\" 0.33862984000000002 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[49]" 
-		" -type \"float2\" 0.34791045999999998 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[50]" 
-		" -type \"float2\" 0.35719108999999999 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[51]" 
-		" -type \"float2\" 0.36647171000000001 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[52]" 
-		" -type \"float2\" 0.37575238999999999 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[53]" 
-		" -type \"float2\" 0.38503301000000001 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[54]" 
-		" -type \"float2\" 0.39431368999999999 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[55]" 
-		" -type \"float2\" 0.40359425999999998 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[56]" 
-		" -type \"float2\" 0.41287494000000002 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[57]" 
-		" -type \"float2\" 0.42215550000000002 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[58]" 
-		" -type \"float2\" 0.43143611999999998 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[59]" 
-		" -type \"float2\" 0.44071680000000002 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[60]" 
-		" -type \"float2\" 0.44999748000000001 0.54927539999999997"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvSet[0].uvSetPoints[61]" 
-		" -type \"float2\" 0.45927804999999999 0.54927539999999997"
+		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:DirtShape" "uvst[0].uvsp[0:61]" 
+		(" -s 62 -type \"float2\" 0.27830570999999998 0.53071404 0.28758639000000003 0.53071404 0.29686700999999999 0.53071404 0.30614757999999997 0.53071404 0.31542819999999999 0.53071404 0.32470887999999998 0.53071404 0.33398944000000003 0.53071404 0.34327012000000001 0.53071404 0.3525508 0.53071404 0.36183143000000001 0.53071404 0.37111199 0.53071404 0.38039266999999999 0.53071404 0.38967334999999997 0.53071404 0.39895391000000002 0.53071404 0.40823453999999998 0.53071404 0.41751527999999999 0.53071404 0.42679595999999997 0.53071404 0.43607652000000002 0.53071404 0.44535713999999998 0.53071404 0.45463783000000002 0.53071404 0.46391839000000001 0.53071404 0.27830570999999998 0.53999472000000004 0.28758639000000003 0.53999472000000004 0.29686700999999999 0.53999472000000004 0.30614757999999997 0.53999472000000004 0.31542819999999999 0.53999472000000004 0.32470887999999998 0.53999472000000004 0.33398944000000003 0.53999472000000004 0.34327012000000001 0.53999472000000004 0.3525508 0.53999472000000004 0.36183143000000001 "
+		+ "0.53999472000000004 0.37111199 0.53999472000000004 0.38039266999999999 0.53999472000000004 0.38967334999999997 0.53999472000000004 0.39895391000000002 0.53999472000000004 0.40823453999999998 0.53999472000000004 0.41751527999999999 0.53999472000000004 0.42679595999999997 0.53999472000000004 0.43607652000000002 0.53999472000000004 0.44535713999999998 0.53999472000000004 0.45463783000000002 0.53999472000000004 0.46391839000000001 0.53999472000000004 0.28294598999999998 0.54927539999999997 0.29222667000000002 0.54927539999999997 0.30150728999999998 0.54927539999999997 0.31078792 0.54927539999999997 0.32006854000000001 0.54927539999999997 0.32934922 0.54927539999999997 0.33862984000000002 0.54927539999999997 0.34791045999999998 0.54927539999999997 0.35719108999999999 0.54927539999999997 0.36647171000000001 0.54927539999999997 0.37575238999999999 0.54927539999999997 0.38503301000000001 0.54927539999999997 0.39431368999999999 0.54927539999999997 0.40359425999999998 0.54927539999999997 0.41287494000000002 0.549275399"
+		+ "99999997 0.42215550000000002 0.54927539999999997 0.43143611999999998 0.54927539999999997 0.44071680000000002 0.54927539999999997 0.44999748000000001 0.54927539999999997 0.45927804999999999 0.54927539999999997"
+		)
 		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
 		"uvPivot" " -type \"double2\" 0.87131172199342455 0.37207607142676191"
 		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints" " -s 35"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[0]" " -type \"float2\" 0.81470597 0.31520431999999998"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[1]" " -type \"float2\" 0.92844939000000004 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[2]" " -type \"float2\" 0.92844939000000004 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[3]" " -type \"float2\" 0.81470597 0.42894775000000002"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[4]" " -type \"float2\" 0.87157768000000002 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[5]" " -type \"float2\" 0.87157768000000002 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[6]" " -type \"float2\" 0.87157768000000002 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[7]" " -type \"float2\" 0.81470597 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[8]" " -type \"float2\" 0.83366322999999998 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[9]" " -type \"float2\" 0.83366322999999998 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[10]" " -type \"float2\" 0.83366322999999998 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[11]" " -type \"float2\" 0.81470597 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[12]" " -type \"float2\" 0.87157768000000002 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[13]" " -type \"float2\" 0.85262048000000001 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[14]" " -type \"float2\" 0.85262048000000001 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[15]" " -type \"float2\" 0.85262048000000001 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[16]" " -type \"float2\" 0.83366322999999998 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[17]" " -type \"float2\" 0.81470597 0.40051192000000002"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[18]" " -type \"float2\" 0.83366322999999998 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[19]" " -type \"float2\" 0.87157768000000002 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[20]" " -type \"float2\" 0.85262048000000001 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[21]" " -type \"float2\" 0.85262048000000001 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[22]" " -type \"float2\" 0.92844939000000004 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[23]" " -type \"float2\" 0.89053494 0.31520431999999998"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[24]" " -type \"float2\" 0.89053494 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[25]" " -type \"float2\" 0.89053494 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[26]" " -type \"float2\" 0.92844939000000004 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[27]" " -type \"float2\" 0.90949219000000003 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[28]" " -type \"float2\" 0.90949219000000003 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[29]" " -type \"float2\" 0.90949219000000003 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[30]" " -type \"float2\" 0.89053494 0.42894775000000002"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[31]" " -type \"float2\" 0.89053494 0.40051192000000002"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[32]" " -type \"float2\" 0.92844939000000004 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[33]" " -type \"float2\" 0.90949219000000003 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf2|Potted_Plant1:LeafShape2" 
-		"uvSet[0].uvSetPoints[34]" " -type \"float2\" 0.90949219000000003 0.42894775000000002"
-		
+		"uvst[0].uvsp[0:34]" (" -s 35 -type \"float2\" 0.81470597 0.31520431999999998 0.92844939000000004 0.31520431999999998 0.92844939000000004 0.42894775000000002 0.81470597 0.42894775000000002 0.87157768000000002 0.31520431999999998 0.87157768000000002 0.42894775000000002 0.87157768000000002 0.37207603 0.81470597 0.37207603 0.83366322999999998 0.31520431999999998 0.83366322999999998 0.37207603 0.83366322999999998 0.34364021 0.81470597 0.34364021 0.87157768000000002 0.34364021 0.85262048000000001 0.31520431999999998 0.85262048000000001 0.34364021 0.85262048000000001 0.37207603 0.83366322999999998 0.42894775000000002 0.81470597 0.40051192000000002 0.83366322999999998 0.40051192000000002 0.87157768000000002 0.40051192000000002 0.85262048000000001 0.40051192000000002 0.85262048000000001 0.42894775000000002 0.92844939000000004 0.37207603 0.89053494 0.31520431999999998 0.89053494 0.37207603 0.89053494 0.34364021 0.92844939000000004 0.34364021 0.90949219000000003 0.31520431999999998 0.90949219000000003 0.34364021 0.90949219000000003 0.37207603 "
+		+ "0.89053494 0.42894775000000002 0.89053494 0.40051192000000002 0.92844939000000004 0.40051192000000002 0.90949219000000003 0.40051192000000002 0.90949219000000003 0.42894775000000002"
+		)
 		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
 		"uvPivot" " -type \"double2\" 0.82562461161658474 0.50000001490116119"
 		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints" " -s 65"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[0]" " -type \"float2\" 0.81842965000000001 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[1]" " -type \"float2\" 0.93217307000000005 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[2]" " -type \"float2\" 0.93217307000000005 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[3]" " -type \"float2\" 0.81842965000000001 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[4]" " -type \"float2\" 0.87530136000000003 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[5]" " -type \"float2\" 0.87530136000000003 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[6]" " -type \"float2\" 0.84686547999999995 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[7]" " -type \"float2\" 0.84686547999999995 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[8]" " -type \"float2\" 0.84686547999999995 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[9]" " -type \"float2\" 0.81842965000000001 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[10]" " -type \"float2\" 0.82790828000000005 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[11]" " -type \"float2\" 0.82790828000000005 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[12]" " -type \"float2\" 0.82790828000000005 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[13]" " -type \"float2\" 0.81842965000000001 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[14]" " -type \"float2\" 0.84686547999999995 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[15]" " -type \"float2\" 0.83738690999999998 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[16]" " -type \"float2\" 0.83738690999999998 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[17]" " -type \"float2\" 0.83738690999999998 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[18]" " -type \"float2\" 0.82790828000000005 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[19]" " -type \"float2\" 0.81842965000000001 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[20]" " -type \"float2\" 0.82790828000000005 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[21]" " -type \"float2\" 0.84686547999999995 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[22]" " -type \"float2\" 0.83738690999999998 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[23]" " -type \"float2\" 0.83738690999999998 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[24]" " -type \"float2\" 0.87530136000000003 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[25]" " -type \"float2\" 0.85634410000000005 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[26]" " -type \"float2\" 0.85634410000000005 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[27]" " -type \"float2\" 0.85634410000000005 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[28]" " -type \"float2\" 0.87530136000000003 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[29]" " -type \"float2\" 0.86582272999999998 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[30]" " -type \"float2\" 0.86582272999999998 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[31]" " -type \"float2\" 0.86582272999999998 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[32]" " -type \"float2\" 0.85634410000000005 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[33]" " -type \"float2\" 0.85634410000000005 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[34]" " -type \"float2\" 0.87530136000000003 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[35]" " -type \"float2\" 0.86582272999999998 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[36]" " -type \"float2\" 0.86582272999999998 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[37]" " -type \"float2\" 0.90373725000000005 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[38]" " -type \"float2\" 0.90373725000000005 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[39]" " -type \"float2\" 0.90373725000000005 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[40]" " -type \"float2\" 0.88477998999999996 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[41]" " -type \"float2\" 0.88477998999999996 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[42]" " -type \"float2\" 0.88477998999999996 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[43]" " -type \"float2\" 0.90373725000000005 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[44]" " -type \"float2\" 0.89425862 0.31520431999999998"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[45]" " -type \"float2\" 0.89425862 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[46]" " -type \"float2\" 0.89425862 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[47]" " -type \"float2\" 0.88477998999999996 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[48]" " -type \"float2\" 0.88477998999999996 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[49]" " -type \"float2\" 0.90373725000000005 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[50]" " -type \"float2\" 0.89425862 0.40051192000000002"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[51]" " -type \"float2\" 0.89425862 0.42894775000000002"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[52]" " -type \"float2\" 0.93217307000000005 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[53]" " -type \"float2\" 0.91321582000000001 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[54]" " -type \"float2\" 0.91321582000000001 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[55]" " -type \"float2\" 0.91321582000000001 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[56]" " -type \"float2\" 0.93217307000000005 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[57]" " -type \"float2\" 0.92269444 0.31520431999999998"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[58]" " -type \"float2\" 0.92269444 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[59]" " -type \"float2\" 0.92269444 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[60]" " -type \"float2\" 0.91321582000000001 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[61]" " -type \"float2\" 0.91321582000000001 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[62]" " -type \"float2\" 0.93217307000000005 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[63]" " -type \"float2\" 0.92269444 0.40051192000000002"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf1|Potted_Plant1:LeafShape1" 
-		"uvSet[0].uvSetPoints[64]" " -type \"float2\" 0.92269444 0.42894775000000002"
+		"uvst[0].uvsp[0:64]" (" -s 65 -type \"float2\" 0.81842965000000001 0.31520431999999998 0.93217307000000005 0.31520431999999998 0.93217307000000005 0.42894775000000002 0.81842965000000001 0.42894775000000002 0.87530136000000003 0.31520431999999998 0.87530136000000003 0.42894775000000002 0.84686547999999995 0.31520431999999998 0.84686547999999995 0.42894775000000002 0.84686547999999995 0.37207603 0.81842965000000001 0.37207603 0.82790828000000005 0.31520431999999998 0.82790828000000005 0.37207603 0.82790828000000005 0.34364021 0.81842965000000001 0.34364021 0.84686547999999995 0.34364021 0.83738690999999998 0.31520431999999998 0.83738690999999998 0.34364021 0.83738690999999998 0.37207603 0.82790828000000005 0.42894775000000002 0.81842965000000001 0.40051192000000002 0.82790828000000005 0.40051192000000002 0.84686547999999995 0.40051192000000002 0.83738690999999998 0.40051192000000002 0.83738690999999998 0.42894775000000002 0.87530136000000003 0.37207603 0.85634410000000005 0.31520431999999998 0.85634410000000005 0.37207603 0.8563441000"
+		+ "0000005 0.34364021 0.87530136000000003 0.34364021 0.86582272999999998 0.31520431999999998 0.86582272999999998 0.34364021 0.86582272999999998 0.37207603 0.85634410000000005 0.42894775000000002 0.85634410000000005 0.40051192000000002 0.87530136000000003 0.40051192000000002 0.86582272999999998 0.40051192000000002 0.86582272999999998 0.42894775000000002 0.90373725000000005 0.31520431999999998 0.90373725000000005 0.42894775000000002 0.90373725000000005 0.37207603 0.88477998999999996 0.31520431999999998 0.88477998999999996 0.37207603 0.88477998999999996 0.34364021 0.90373725000000005 0.34364021 0.89425862 0.31520431999999998 0.89425862 0.34364021 0.89425862 0.37207603 0.88477998999999996 0.42894775000000002 0.88477998999999996 0.40051192000000002 0.90373725000000005 0.40051192000000002 0.89425862 0.40051192000000002 0.89425862 0.42894775000000002 0.93217307000000005 0.37207603 0.91321582000000001 0.31520431999999998 0.91321582000000001 0.37207603 0.91321582000000001 0.34364021 0.93217307000000005 0.34364021 0.92269"
+		+ "444 0.31520431999999998 0.92269444 0.34364021 0.92269444 0.37207603 0.91321582000000001 0.42894775000000002 0.91321582000000001 0.40051192000000002 0.93217307000000005 0.40051192000000002 0.92269444 0.40051192000000002 0.92269444 0.42894775000000002"
+		)
 		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
 		"uvPivot" " -type \"double2\" 0.80070436186795535 0.50000001490116119"
 		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints" " -s 65"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[0]" " -type \"float2\" 0.81045038000000003 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[1]" " -type \"float2\" 0.92419379999999995 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[2]" " -type \"float2\" 0.92419379999999995 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[3]" " -type \"float2\" 0.81045038000000003 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[4]" " -type \"float2\" 0.86732209000000005 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[5]" " -type \"float2\" 0.86732209000000005 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[6]" " -type \"float2\" 0.83888620000000003 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[7]" " -type \"float2\" 0.83888620000000003 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[8]" " -type \"float2\" 0.83888620000000003 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[9]" " -type \"float2\" 0.81045038000000003 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[10]" " -type \"float2\" 0.819929 0.31520431999999998"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[11]" " -type \"float2\" 0.819929 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[12]" " -type \"float2\" 0.819929 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[13]" " -type \"float2\" 0.81045038000000003 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[14]" " -type \"float2\" 0.83888620000000003 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[15]" " -type \"float2\" 0.82940762999999995 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[16]" " -type \"float2\" 0.82940762999999995 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[17]" " -type \"float2\" 0.82940762999999995 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[18]" " -type \"float2\" 0.819929 0.42894775000000002"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[19]" " -type \"float2\" 0.81045038000000003 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[20]" " -type \"float2\" 0.819929 0.40051192000000002"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[21]" " -type \"float2\" 0.83888620000000003 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[22]" " -type \"float2\" 0.82940762999999995 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[23]" " -type \"float2\" 0.82940762999999995 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[24]" " -type \"float2\" 0.86732209000000005 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[25]" " -type \"float2\" 0.84836482999999996 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[26]" " -type \"float2\" 0.84836482999999996 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[27]" " -type \"float2\" 0.84836482999999996 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[28]" " -type \"float2\" 0.86732209000000005 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[29]" " -type \"float2\" 0.85784346 0.31520431999999998"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[30]" " -type \"float2\" 0.85784346 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[31]" " -type \"float2\" 0.85784346 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[32]" " -type \"float2\" 0.84836482999999996 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[33]" " -type \"float2\" 0.84836482999999996 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[34]" " -type \"float2\" 0.86732209000000005 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[35]" " -type \"float2\" 0.85784346 0.40051192000000002"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[36]" " -type \"float2\" 0.85784346 0.42894775000000002"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[37]" " -type \"float2\" 0.89575797000000001 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[38]" " -type \"float2\" 0.89575797000000001 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[39]" " -type \"float2\" 0.89575797000000001 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[40]" " -type \"float2\" 0.87680071999999998 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[41]" " -type \"float2\" 0.87680071999999998 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[42]" " -type \"float2\" 0.87680071999999998 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[43]" " -type \"float2\" 0.89575797000000001 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[44]" " -type \"float2\" 0.88627933999999997 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[45]" " -type \"float2\" 0.88627933999999997 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[46]" " -type \"float2\" 0.88627933999999997 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[47]" " -type \"float2\" 0.87680071999999998 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[48]" " -type \"float2\" 0.87680071999999998 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[49]" " -type \"float2\" 0.89575797000000001 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[50]" " -type \"float2\" 0.88627933999999997 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[51]" " -type \"float2\" 0.88627933999999997 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[52]" " -type \"float2\" 0.92419379999999995 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[53]" " -type \"float2\" 0.90523653999999998 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[54]" " -type \"float2\" 0.90523653999999998 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[55]" " -type \"float2\" 0.90523653999999998 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[56]" " -type \"float2\" 0.92419379999999995 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[57]" " -type \"float2\" 0.91471517000000002 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[58]" " -type \"float2\" 0.91471517000000002 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[59]" " -type \"float2\" 0.91471517000000002 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[60]" " -type \"float2\" 0.90523653999999998 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[61]" " -type \"float2\" 0.90523653999999998 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[62]" " -type \"float2\" 0.92419379999999995 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[63]" " -type \"float2\" 0.91471517000000002 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf4|Potted_Plant1:LeafShape4" 
-		"uvSet[0].uvSetPoints[64]" " -type \"float2\" 0.91471517000000002 0.42894775000000002"
-		
+		"uvst[0].uvsp[0:64]" (" -s 65 -type \"float2\" 0.81045038000000003 0.31520431999999998 0.92419379999999995 0.31520431999999998 0.92419379999999995 0.42894775000000002 0.81045038000000003 0.42894775000000002 0.86732209000000005 0.31520431999999998 0.86732209000000005 0.42894775000000002 0.83888620000000003 0.31520431999999998 0.83888620000000003 0.42894775000000002 0.83888620000000003 0.37207603 0.81045038000000003 0.37207603 0.819929 0.31520431999999998 0.819929 0.37207603 0.819929 0.34364021 0.81045038000000003 0.34364021 0.83888620000000003 0.34364021 0.82940762999999995 0.31520431999999998 0.82940762999999995 0.34364021 0.82940762999999995 0.37207603 0.819929 0.42894775000000002 0.81045038000000003 0.40051192000000002 0.819929 0.40051192000000002 0.83888620000000003 0.40051192000000002 0.82940762999999995 0.40051192000000002 0.82940762999999995 0.42894775000000002 0.86732209000000005 0.37207603 0.84836482999999996 0.31520431999999998 0.84836482999999996 0.37207603 0.84836482999999996 0.34364021 0.86732209000000005 0.34364021 0.857"
+		+ "84346 0.31520431999999998 0.85784346 0.34364021 0.85784346 0.37207603 0.84836482999999996 0.42894775000000002 0.84836482999999996 0.40051192000000002 0.86732209000000005 0.40051192000000002 0.85784346 0.40051192000000002 0.85784346 0.42894775000000002 0.89575797000000001 0.31520431999999998 0.89575797000000001 0.42894775000000002 0.89575797000000001 0.37207603 0.87680071999999998 0.31520431999999998 0.87680071999999998 0.37207603 0.87680071999999998 0.34364021 0.89575797000000001 0.34364021 0.88627933999999997 0.31520431999999998 0.88627933999999997 0.34364021 0.88627933999999997 0.37207603 0.87680071999999998 0.42894775000000002 0.87680071999999998 0.40051192000000002 0.89575797000000001 0.40051192000000002 0.88627933999999997 0.40051192000000002 0.88627933999999997 0.42894775000000002 0.92419379999999995 0.37207603 0.90523653999999998 0.31520431999999998 0.90523653999999998 0.37207603 0.90523653999999998 0.34364021 0.92419379999999995 0.34364021 0.91471517000000002 0.31520431999999998 0.91471517000000002 0."
+		+ "34364021 0.91471517000000002 0.37207603 0.90523653999999998 0.42894775000000002 0.90523653999999998 0.40051192000000002 0.92419379999999995 0.40051192000000002 0.91471517000000002 0.40051192000000002 0.91471517000000002 0.42894775000000002"
+		)
 		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
 		"uvPivot" " -type \"double2\" 0.8223019116501008 0.50000001490116119"
 		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints" " -s 65"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[0]" " -type \"float2\" 0.81736576999999999 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[1]" " -type \"float2\" 0.93110919000000003 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[2]" " -type \"float2\" 0.93110919000000003 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[3]" " -type \"float2\" 0.81736576999999999 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[4]" " -type \"float2\" 0.87423748000000001 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[5]" " -type \"float2\" 0.87423748000000001 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[6]" " -type \"float2\" 0.84580158999999999 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[7]" " -type \"float2\" 0.84580158999999999 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[8]" " -type \"float2\" 0.84580158999999999 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[9]" " -type \"float2\" 0.81736576999999999 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[10]" " -type \"float2\" 0.82684433000000002 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[11]" " -type \"float2\" 0.82684433000000002 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[12]" " -type \"float2\" 0.82684433000000002 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[13]" " -type \"float2\" 0.81736576999999999 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[14]" " -type \"float2\" 0.84580158999999999 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[15]" " -type \"float2\" 0.83632295999999995 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[16]" " -type \"float2\" 0.83632295999999995 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[17]" " -type \"float2\" 0.83632295999999995 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[18]" " -type \"float2\" 0.82684433000000002 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[19]" " -type \"float2\" 0.81736576999999999 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[20]" " -type \"float2\" 0.82684433000000002 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[21]" " -type \"float2\" 0.84580158999999999 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[22]" " -type \"float2\" 0.83632295999999995 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[23]" " -type \"float2\" 0.83632295999999995 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[24]" " -type \"float2\" 0.87423748000000001 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[25]" " -type \"float2\" 0.85528022000000004 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[26]" " -type \"float2\" 0.85528022000000004 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[27]" " -type \"float2\" 0.85528022000000004 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[28]" " -type \"float2\" 0.87423748000000001 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[29]" " -type \"float2\" 0.86475884999999997 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[30]" " -type \"float2\" 0.86475884999999997 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[31]" " -type \"float2\" 0.86475884999999997 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[32]" " -type \"float2\" 0.85528022000000004 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[33]" " -type \"float2\" 0.85528022000000004 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[34]" " -type \"float2\" 0.87423748000000001 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[35]" " -type \"float2\" 0.86475884999999997 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[36]" " -type \"float2\" 0.86475884999999997 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[37]" " -type \"float2\" 0.90267330000000001 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[38]" " -type \"float2\" 0.90267330000000001 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[39]" " -type \"float2\" 0.90267330000000001 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[40]" " -type \"float2\" 0.88371611000000005 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[41]" " -type \"float2\" 0.88371611000000005 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[42]" " -type \"float2\" 0.88371611000000005 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[43]" " -type \"float2\" 0.90267330000000001 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[44]" " -type \"float2\" 0.89319473999999999 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[45]" " -type \"float2\" 0.89319473999999999 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[46]" " -type \"float2\" 0.89319473999999999 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[47]" " -type \"float2\" 0.88371611000000005 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[48]" " -type \"float2\" 0.88371611000000005 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[49]" " -type \"float2\" 0.90267330000000001 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[50]" " -type \"float2\" 0.89319473999999999 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[51]" " -type \"float2\" 0.89319473999999999 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[52]" " -type \"float2\" 0.93110919000000003 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[53]" " -type \"float2\" 0.91215193000000006 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[54]" " -type \"float2\" 0.91215193000000006 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[55]" " -type \"float2\" 0.91215193000000006 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[56]" " -type \"float2\" 0.93110919000000003 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[57]" " -type \"float2\" 0.92163055999999999 0.31520431999999998"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[58]" " -type \"float2\" 0.92163055999999999 0.34364021"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[59]" " -type \"float2\" 0.92163055999999999 0.37207603"
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[60]" " -type \"float2\" 0.91215193000000006 0.42894775000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[61]" " -type \"float2\" 0.91215193000000006 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[62]" " -type \"float2\" 0.93110919000000003 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[63]" " -type \"float2\" 0.92163055999999999 0.40051192000000002"
-		
-		2 "|Potted_Plant1:Pot|Potted_Plant1:Dirt|Potted_Plant1:Leaf5|Potted_Plant1:LeafShape5" 
-		"uvSet[0].uvSetPoints[64]" " -type \"float2\" 0.92163055999999999 0.42894775000000002"
-		
-		5 4 "Potted_Plant1RN" "|Potted_Plant1:Pot|Potted_Plant1:PotShape.inMesh" 
-		"Potted_Plant1RN.placeHolderList[1]" ""
+		"uvst[0].uvsp[0:64]" (" -s 65 -type \"float2\" 0.81736576999999999 0.31520431999999998 0.93110919000000003 0.31520431999999998 0.93110919000000003 0.42894775000000002 0.81736576999999999 0.42894775000000002 0.87423748000000001 0.31520431999999998 0.87423748000000001 0.42894775000000002 0.84580158999999999 0.31520431999999998 0.84580158999999999 0.42894775000000002 0.84580158999999999 0.37207603 0.81736576999999999 0.37207603 0.82684433000000002 0.31520431999999998 0.82684433000000002 0.37207603 0.82684433000000002 0.34364021 0.81736576999999999 0.34364021 0.84580158999999999 0.34364021 0.83632295999999995 0.31520431999999998 0.83632295999999995 0.34364021 0.83632295999999995 0.37207603 0.82684433000000002 0.42894775000000002 0.81736576999999999 0.40051192000000002 0.82684433000000002 0.40051192000000002 0.84580158999999999 0.40051192000000002 0.83632295999999995 0.40051192000000002 0.83632295999999995 0.42894775000000002 0.87423748000000001 0.37207603 0.85528022000000004 0.31520431999999998 0.85528022000000004 0.37207603 0.8552802200"
+		+ "0000004 0.34364021 0.87423748000000001 0.34364021 0.86475884999999997 0.31520431999999998 0.86475884999999997 0.34364021 0.86475884999999997 0.37207603 0.85528022000000004 0.42894775000000002 0.85528022000000004 0.40051192000000002 0.87423748000000001 0.40051192000000002 0.86475884999999997 0.40051192000000002 0.86475884999999997 0.42894775000000002 0.90267330000000001 0.31520431999999998 0.90267330000000001 0.42894775000000002 0.90267330000000001 0.37207603 0.88371611000000005 0.31520431999999998 0.88371611000000005 0.37207603 0.88371611000000005 0.34364021 0.90267330000000001 0.34364021 0.89319473999999999 0.31520431999999998 0.89319473999999999 0.34364021 0.89319473999999999 0.37207603 0.88371611000000005 0.42894775000000002 0.88371611000000005 0.40051192000000002 0.90267330000000001 0.40051192000000002 0.89319473999999999 0.40051192000000002 0.89319473999999999 0.42894775000000002 0.93110919000000003 0.37207603 0.91215193000000006 0.31520431999999998 0.91215193000000006 0.37207603 0.91215193000000006 0.34"
+		+ "364021 0.93110919000000003 0.34364021 0.92163055999999999 0.31520431999999998 0.92163055999999999 0.34364021 0.92163055999999999 0.37207603 0.91215193000000006 0.42894775000000002 0.91215193000000006 0.40051192000000002 0.93110919000000003 0.40051192000000002 0.92163055999999999 0.40051192000000002 0.92163055999999999 0.42894775000000002"
+		)
 		5 4 "Potted_Plant1RN" "|Potted_Plant1:Pot|Potted_Plant1:PotShape.uvSet[0].uvSetTweakLocation" 
+		"Potted_Plant1RN.placeHolderList[1]" ""
+		5 4 "Potted_Plant1RN" "|Potted_Plant1:Pot|Potted_Plant1:PotShape.inMesh" 
 		"Potted_Plant1RN.placeHolderList[2]" ""
 		5 3 "Potted_Plant1RN" "|Potted_Plant1:Pot|Potted_Plant1:PotShape.worldMatrix" 
 		"Potted_Plant1RN.placeHolderList[3]" "";
@@ -6762,55 +6049,230 @@ createNode checker -n "checker1";
 createNode place2dTexture -n "place2dTexture3";
 	rename -uid "E6C6C072-49A9-DB2A-4F8B-E5818F1A1FD3";
 	setAttr ".re" -type "float2" 4 4 ;
-createNode groupParts -n "Sofa1:groupParts2";
-	rename -uid "D878A06E-4E5B-C759-753D-86830CDC9452";
+createNode openPBRSurface -n "WoodFloor";
+	rename -uid "A2AAF699-40AA-F36D-A96D-EA84428112DA";
+createNode shadingEngine -n "openPBRSurface1SG";
+	rename -uid "7BFF768B-442B-9EB6-A362-05ACEBE636E6";
 	setAttr ".ihi" 0;
-	setAttr ".ic" -type "componentList" 13 "f[3:5]" "f[9]" "f[11:12]" "f[17:45]" "f[47]" "f[49:51]" "f[53]" "f[55:56]" "f[58:61]" "f[63:69]" "f[80]" "f[82]" "f[84:133]";
-createNode groupId -n "Sofa1:groupId24";
-	rename -uid "6826FA71-491B-DA9D-DF70-6E95DBEC15AC";
+	setAttr -s 2 ".dsm";
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo5";
+	rename -uid "CC68518F-4165-FD81-5EC9-A39074F3CF43";
+createNode file -n "WoodFloor064_2K_JPG_Color_1";
+	rename -uid "D934FE40-46CD-2C00-8C25-F3AF9E89468C";
+	setAttr ".dc" -type "float3" 0.50364965 0.50364965 0.50364965 ;
+	setAttr ".ftn" -type "string" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/sourceimages/WoodFloor064_2K-JPG_Color.jpg";
+	setAttr ".exp" 1.569343090057373;
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture4";
+	rename -uid "D305ADB5-447D-8632-656E-B48CE0D822F3";
+createNode file -n "Bricks085_2K_JPG_Color_1";
+	rename -uid "D81E4FDA-4E63-2D19-ECE1-B09D90399932";
+	setAttr ".ftn" -type "string" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/sourceimages/Bricks085_2K-JPG_Color.jpg";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture5";
+	rename -uid "32F07952-4DF8-D9A8-14CB-F3958B131590";
+createNode openPBRSurface -n "Brick";
+	rename -uid "FD44B9BC-41FF-89EB-C20E-CB9774A28277";
+createNode shadingEngine -n "openPBRSurface2SG";
+	rename -uid "16580DE3-4825-7101-D895-57AE88B45969";
 	setAttr ".ihi" 0;
+	setAttr -s 2 ".dsm";
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo6";
+	rename -uid "CC569C07-468B-46DD-58A1-76B23D798A42";
+createNode file -n "Fabric079_2K_JPG_Color_1";
+	rename -uid "B1E4D311-4768-6FAD-B37C-42B9948E6035";
+	setAttr ".ftn" -type "string" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/sourceimages/Fabric079_2K-JPG_Color.jpg";
+	setAttr ".exp" 1.3503649234771729;
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture6";
+	rename -uid "042043BF-4EDF-0A0B-0242-ABBE666A9A34";
+createNode openPBRSurface -n "Sofa";
+	rename -uid "19EBA448-4C5B-4ABC-DFAC-C59E2E83C8F8";
+createNode shadingEngine -n "openPBRSurface3SG";
+	rename -uid "596422BD-4065-D62B-B78A-2683ECE1F7BF";
+	setAttr ".ihi" 0;
+	setAttr -s 3 ".dsm";
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo7";
+	rename -uid "7787F838-4DB7-BA84-C27B-22B8465FB8D6";
+createNode file -n "Wood092_2K_JPG_Color_1";
+	rename -uid "3A44D8CE-48CB-68B7-6A8D-3183880E0B87";
+	setAttr ".ftn" -type "string" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/sourceimages/Wood092_2K-JPG_Color.jpg";
+	setAttr ".exp" 1.2773722410202026;
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture7";
+	rename -uid "3F242383-4004-D37E-286C-66AD5510BB3A";
+createNode openPBRSurface -n "wood_tables";
+	rename -uid "706B6A06-4440-21F3-0984-E291585C8985";
+createNode shadingEngine -n "openPBRSurface4SG";
+	rename -uid "69DD4358-4A06-F719-3271-5290FCFC86D6";
+	setAttr ".ihi" 0;
+	setAttr -s 4 ".dsm";
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo8";
+	rename -uid "BF343684-4248-B764-F93B-9283F8E11751";
+createNode file -n "Paper006_2K_JPG_Color_1";
+	rename -uid "35D7C9FA-4F44-0C63-3A95-048A5A994775";
+	setAttr ".ftn" -type "string" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/sourceimages/Paper006_2K-JPG_Color.jpg";
+	setAttr ".exp" 1.569343090057373;
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture8";
+	rename -uid "8021C1B6-4E74-FA7B-3D94-73BCD81F4059";
+createNode openPBRSurface -n "wall";
+	rename -uid "AE65299B-420E-1491-54CD-AB9D1B960167";
+createNode shadingEngine -n "openPBRSurface5SG";
+	rename -uid "F69E9CF6-42C1-DFB4-F9AB-56B612847244";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo9";
+	rename -uid "EAED33A9-4437-2837-4BB4-ACACFB86668B";
+createNode openPBRSurface -n "city_wall";
+	rename -uid "F8B55026-48A0-55B3-D50D-36B621B22903";
+createNode shadingEngine -n "openPBRSurface6SG";
+	rename -uid "6FDAFB29-4DFB-5B6A-7CB9-6480A9314866";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo10";
+	rename -uid "550A3AB9-4731-FDD7-5D9E-0FB3952263A6";
+createNode file -n "file3";
+	rename -uid "41256BC3-4AA4-BF85-8304-6F9C6F14E09E";
+	setAttr ".ftn" -type "string" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/sourceimages/Vintage City Skyline Mural.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture9";
+	rename -uid "9EFB5852-4136-D339-0020-74AEAB7365CC";
 createNode nodeGraphEditorInfo -n "hyperShadePrimaryNodeEditorSavedTabsInfo";
-	rename -uid "24A0A22D-4BA5-D899-4CE5-A781593D37CE";
+	rename -uid "0458FBDE-4297-D902-D44D-CC8F5AB188FA";
 	setAttr ".tgi[0].tn" -type "string" "Untitled_1";
-	setAttr ".tgi[0].vl" -type "double2" -83.808873481328817 -953.57139067990613 ;
-	setAttr ".tgi[0].vh" -type "double2" 1139.7612124739339 285.71427436102056 ;
-	setAttr -s 12 ".tgi[0].ni";
-	setAttr ".tgi[0].ni[0].x" -25.714284896850586;
-	setAttr ".tgi[0].ni[0].y" -664.28570556640625;
-	setAttr ".tgi[0].ni[0].nvs" 1923;
-	setAttr ".tgi[0].ni[1].x" 320;
-	setAttr ".tgi[0].ni[1].y" 50;
-	setAttr ".tgi[0].ni[1].nvs" 2387;
-	setAttr ".tgi[0].ni[2].x" 901.4285888671875;
-	setAttr ".tgi[0].ni[2].y" -367.14285278320312;
+	setAttr ".tgi[0].vl" -type "double2" 2535.5686104256788 -1998.8094443839732 ;
+	setAttr ".tgi[0].vh" -type "double2" 4273.9549285119747 -238.09522863418377 ;
+	setAttr -s 36 ".tgi[0].ni";
+	setAttr ".tgi[0].ni[0].x" 594.28570556640625;
+	setAttr ".tgi[0].ni[0].y" -124.28571319580078;
+	setAttr ".tgi[0].ni[0].nvs" 1922;
+	setAttr ".tgi[0].ni[1].x" 3257.142822265625;
+	setAttr ".tgi[0].ni[1].y" -1027.142822265625;
+	setAttr ".tgi[0].ni[1].nvs" 1923;
+	setAttr ".tgi[0].ni[2].x" 12.857142448425293;
+	setAttr ".tgi[0].ni[2].y" 27.142856597900391;
 	setAttr ".tgi[0].ni[2].nvs" 1923;
-	setAttr ".tgi[0].ni[3].x" 12.857142448425293;
-	setAttr ".tgi[0].ni[3].y" 27.142856597900391;
+	setAttr ".tgi[0].ni[3].x" 2943.251220703125;
+	setAttr ".tgi[0].ni[3].y" -1407.83740234375;
 	setAttr ".tgi[0].ni[3].nvs" 1923;
-	setAttr ".tgi[0].ni[4].x" 594.28570556640625;
-	setAttr ".tgi[0].ni[4].y" -321.42855834960938;
-	setAttr ".tgi[0].ni[4].nvs" 1922;
-	setAttr ".tgi[0].ni[5].x" 588.5714111328125;
-	setAttr ".tgi[0].ni[5].y" -641.4285888671875;
+	setAttr ".tgi[0].ni[4].x" 588.5714111328125;
+	setAttr ".tgi[0].ni[4].y" -641.4285888671875;
+	setAttr ".tgi[0].ni[4].nvs" 1923;
+	setAttr ".tgi[0].ni[5].x" 2881.405029296875;
+	setAttr ".tgi[0].ni[5].y" 141.98886108398438;
 	setAttr ".tgi[0].ni[5].nvs" 1923;
-	setAttr ".tgi[0].ni[6].x" -294.28570556640625;
-	setAttr ".tgi[0].ni[6].y" 4.2857141494750977;
-	setAttr ".tgi[0].ni[6].nvs" 1923;
-	setAttr ".tgi[0].ni[7].x" 895.71429443359375;
-	setAttr ".tgi[0].ni[7].y" -664.28570556640625;
+	setAttr ".tgi[0].ni[6].x" 1812.4288330078125;
+	setAttr ".tgi[0].ni[6].y" -451.43283081054688;
+	setAttr ".tgi[0].ni[6].nvs" 2195;
+	setAttr ".tgi[0].ni[7].x" 281.42855834960938;
+	setAttr ".tgi[0].ni[7].y" -641.4285888671875;
 	setAttr ".tgi[0].ni[7].nvs" 1923;
-	setAttr ".tgi[0].ni[8].x" 594.28570556640625;
-	setAttr ".tgi[0].ni[8].y" -124.28571319580078;
-	setAttr ".tgi[0].ni[8].nvs" 1922;
+	setAttr ".tgi[0].ni[8].x" 3001.935791015625;
+	setAttr ".tgi[0].ni[8].y" -478.42953491210938;
+	setAttr ".tgi[0].ni[8].nvs" 1971;
 	setAttr ".tgi[0].ni[9].x" 901.4285888671875;
 	setAttr ".tgi[0].ni[9].y" -170;
 	setAttr ".tgi[0].ni[9].nvs" 1923;
-	setAttr ".tgi[0].ni[10].x" 281.42855834960938;
-	setAttr ".tgi[0].ni[10].y" -641.4285888671875;
+	setAttr ".tgi[0].ni[10].x" 2444.84130859375;
+	setAttr ".tgi[0].ni[10].y" -9.3063783645629883;
 	setAttr ".tgi[0].ni[10].nvs" 1923;
-	setAttr ".tgi[0].ni[11].x" 668.5714111328125;
-	setAttr ".tgi[0].ni[11].y" 27.142856597900391;
+	setAttr ".tgi[0].ni[11].x" 1092.7039794921875;
+	setAttr ".tgi[0].ni[11].y" 222.79156494140625;
 	setAttr ".tgi[0].ni[11].nvs" 1923;
+	setAttr ".tgi[0].ni[12].x" 813.05596923828125;
+	setAttr ".tgi[0].ni[12].y" 406.34085083007812;
+	setAttr ".tgi[0].ni[12].nvs" 1971;
+	setAttr ".tgi[0].ni[13].x" 3064.65576171875;
+	setAttr ".tgi[0].ni[13].y" -1368.7335205078125;
+	setAttr ".tgi[0].ni[13].nvs" 1923;
+	setAttr ".tgi[0].ni[14].x" 2219.126953125;
+	setAttr ".tgi[0].ni[14].y" -9.3063783645629883;
+	setAttr ".tgi[0].ni[14].nvs" 1971;
+	setAttr ".tgi[0].ni[15].x" 3046.257080078125;
+	setAttr ".tgi[0].ni[15].y" -1066.865478515625;
+	setAttr ".tgi[0].ni[15].nvs" 1923;
+	setAttr ".tgi[0].ni[16].x" 1429.5550537109375;
+	setAttr ".tgi[0].ni[16].y" -281.48980712890625;
+	setAttr ".tgi[0].ni[16].nvs" 1971;
+	setAttr ".tgi[0].ni[17].x" 3227.64990234375;
+	setAttr ".tgi[0].ni[17].y" -478.42953491210938;
+	setAttr ".tgi[0].ni[17].nvs" 1923;
+	setAttr ".tgi[0].ni[18].x" 1655.269287109375;
+	setAttr ".tgi[0].ni[18].y" -281.48980712890625;
+	setAttr ".tgi[0].ni[18].nvs" 1923;
+	setAttr ".tgi[0].ni[19].x" 3317.070556640625;
+	setAttr ".tgi[0].ni[19].y" -709.85137939453125;
+	setAttr ".tgi[0].ni[19].nvs" 1923;
+	setAttr ".tgi[0].ni[20].x" 1306.89208984375;
+	setAttr ".tgi[0].ni[20].y" 177.587158203125;
+	setAttr ".tgi[0].ni[20].nvs" 1923;
+	setAttr ".tgi[0].ni[21].x" 2820.542724609375;
+	setAttr ".tgi[0].ni[21].y" -1066.865478515625;
+	setAttr ".tgi[0].ni[21].nvs" 1971;
+	setAttr ".tgi[0].ni[22].x" -294.28570556640625;
+	setAttr ".tgi[0].ni[22].y" 4.2857141494750977;
+	setAttr ".tgi[0].ni[22].nvs" 1923;
+	setAttr ".tgi[0].ni[23].x" 3564.28564453125;
+	setAttr ".tgi[0].ni[23].y" -1004.2857055664062;
+	setAttr ".tgi[0].ni[23].nvs" 1923;
+	setAttr ".tgi[0].ni[24].x" 668.5714111328125;
+	setAttr ".tgi[0].ni[24].y" 27.142856597900391;
+	setAttr ".tgi[0].ni[24].nvs" 1923;
+	setAttr ".tgi[0].ni[25].x" 2659.976318359375;
+	setAttr ".tgi[0].ni[25].y" 141.98886108398438;
+	setAttr ".tgi[0].ni[25].nvs" 1923;
+	setAttr ".tgi[0].ni[26].x" 2717.537109375;
+	setAttr ".tgi[0].ni[26].y" -1407.83740234375;
+	setAttr ".tgi[0].ni[26].nvs" 1971;
+	setAttr ".tgi[0].ni[27].x" 2846.411376953125;
+	setAttr ".tgi[0].ni[27].y" -1368.7335205078125;
+	setAttr ".tgi[0].ni[27].nvs" 1923;
+	setAttr ".tgi[0].ni[28].x" -25.714284896850586;
+	setAttr ".tgi[0].ni[28].y" -664.28570556640625;
+	setAttr ".tgi[0].ni[28].nvs" 1923;
+	setAttr ".tgi[0].ni[29].x" 594.28570556640625;
+	setAttr ".tgi[0].ni[29].y" -321.42855834960938;
+	setAttr ".tgi[0].ni[29].nvs" 1922;
+	setAttr ".tgi[0].ni[30].x" 1591.000244140625;
+	setAttr ".tgi[0].ni[30].y" -451.43283081054688;
+	setAttr ".tgi[0].ni[30].nvs" 1923;
+	setAttr ".tgi[0].ni[31].x" 320;
+	setAttr ".tgi[0].ni[31].y" 50;
+	setAttr ".tgi[0].ni[31].nvs" 2387;
+	setAttr ".tgi[0].ni[32].x" 901.4285888671875;
+	setAttr ".tgi[0].ni[32].y" -367.14285278320312;
+	setAttr ".tgi[0].ni[32].nvs" 1923;
+	setAttr ".tgi[0].ni[33].x" 3538.499267578125;
+	setAttr ".tgi[0].ni[33].y" -709.85137939453125;
+	setAttr ".tgi[0].ni[33].nvs" 1923;
+	setAttr ".tgi[0].ni[34].x" 895.71429443359375;
+	setAttr ".tgi[0].ni[34].y" -664.28570556640625;
+	setAttr ".tgi[0].ni[34].nvs" 1923;
+	setAttr ".tgi[0].ni[35].x" 1583.93701171875;
+	setAttr ".tgi[0].ni[35].y" 187.12138366699219;
+	setAttr ".tgi[0].ni[35].nvs" 1923;
+createNode aiOptions -s -n "defaultArnoldRenderOptions";
+	rename -uid "343A41C7-4495-BC2B-DD61-9BA7697B690F";
+	addAttr -ci true -sn "ARV_options" -ln "ARV_options" -dt "string";
+	setAttr ".version" -type "string" "5.6.2";
+	setAttr ".ARV_options" -type "string" "Test Resolution=100%;Color Management.Gamma=1;Color Management.Exposure=0;Background.BG=BG Color;Background.Color=0 0 0;Background.Image=;Background.Scale=1 1;Background.Offset=0 0;Background.Apply Color Management=1;Foreground.Enable FG=0;Foreground.Image=;Foreground.Scale=1 1;Foreground.Offset=0 0;Foreground.Apply Color Management=1;Interactive.FPS=16";
+createNode aiAOVFilter -s -n "defaultArnoldFilter";
+	rename -uid "A53ECD3C-46BA-4FB0-1A55-4696E711DD01";
+	setAttr ".ai_translator" -type "string" "gaussian";
+createNode aiAOVDriver -s -n "defaultArnoldDriver";
+	rename -uid "E2BE9EEA-4DE2-51D9-0013-EB83F2B3AD9E";
+	setAttr ".ai_translator" -type "string" "exr";
+createNode aiAOVDriver -s -n "defaultArnoldDisplayDriver";
+	rename -uid "83263D37-4288-D938-1558-0ABEA788BAF2";
+	setAttr ".ai_translator" -type "string" "maya";
+	setAttr ".output_mode" 0;
+createNode aiImagerDenoiserOidn -s -n "defaultArnoldDenoiser";
+	rename -uid "A9961D61-46DC-0E06-CDE0-C29D982F1C9E";
 select -ne :time1;
 	setAttr ".o" 76;
 	setAttr ".unw" 76;
@@ -6822,36 +6284,40 @@ select -ne :hardwareRenderingGlobals;
 	setAttr ".fprt" yes;
 	setAttr ".rtfm" 1;
 select -ne :renderPartition;
-	setAttr -s 6 ".st";
+	setAttr -s 12 ".st";
 select -ne :renderGlobalsList1;
 select -ne :defaultShaderList1;
-	setAttr -s 10 ".s";
+	setAttr -s 16 ".s";
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
 select -ne :defaultRenderUtilityList1;
-	setAttr -s 3 ".u";
+	setAttr -s 9 ".u";
 select -ne :defaultRenderingList1;
 	setAttr -s 3 ".r";
+select -ne :lightList1;
 select -ne :defaultTextureList1;
-	setAttr -s 3 ".tx";
+	setAttr -s 9 ".tx";
 select -ne :standardSurface1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
 select -ne :openPBR_shader1;
+	setAttr ".s" 0;
 	setAttr ".sr" 0.5;
 select -ne :initialShadingGroup;
-	setAttr -s 24 ".dsm";
+	setAttr -s 12 ".dsm";
 	setAttr ".ro" yes;
-	setAttr -s 6 ".gn";
 select -ne :initialParticleSE;
 	setAttr ".ro" yes;
 select -ne :initialMaterialInfo;
 select -ne :defaultRenderGlobals;
 	addAttr -ci true -h true -sn "dss" -ln "defaultSurfaceShader" -dt "string";
 	setAttr ".ren" -type "string" "arnold";
+	setAttr ".outf" 51;
+	setAttr ".imfkey" -type "string" "exr";
 	setAttr ".dss" -type "string" "openPBR_shader1";
 select -ne :defaultResolution;
 	setAttr ".pa" 1;
+select -ne :defaultLightSet;
 select -ne :defaultColorMgtGlobals;
 	setAttr ".cfe" yes;
 	setAttr ".cfp" -type "string" "<MAYA_RESOURCES>/OCIO-configs/Maya2022-default/config.ocio";
@@ -6864,10 +6330,8 @@ select -ne :defaultColorMgtGlobals;
 select -ne :hardwareRenderGlobals;
 	setAttr ".ctrs" 256;
 	setAttr ".btrs" 512;
-select -ne :ikSystem;
-	setAttr -s 4 ".sol";
-connectAttr "polyTweakUV14.out" "Potted_Plant1RN.phl[1]";
-connectAttr "polyTweakUV14.uvtk[0]" "Potted_Plant1RN.phl[2]";
+connectAttr "polyTweakUV14.uvtk[0]" "Potted_Plant1RN.phl[1]";
+connectAttr "polyTweakUV14.out" "Potted_Plant1RN.phl[2]";
 connectAttr "Potted_Plant1RN.phl[3]" "polyAutoProj10.mp";
 connectAttr "pCube1_translateZ.o" "Base.tz";
 connectAttr "pCube1_translateX.o" "Base.tx";
@@ -6879,36 +6343,24 @@ connectAttr "pCube1_visibility.o" "Base.v";
 connectAttr "pCube1_rotateX.o" "Base.rx";
 connectAttr "pCube1_rotateY.o" "Base.ry";
 connectAttr "pCube1_rotateZ.o" "Base.rz";
-connectAttr "groupId243.id" "pCube38Shape.iog.og[0].gid";
-connectAttr ":initialShadingGroup.mwc" "pCube38Shape.iog.og[0].gco";
-connectAttr "polyTweakUV9.out" "pCube38Shape.i";
-connectAttr "polyTweakUV9.uvtk[0]" "pCube38Shape.uvst[0].uvtw";
+connectAttr "polyTweakUV9.out" "FloorShape.i";
+connectAttr "polyTweakUV9.uvtk[0]" "FloorShape.uvst[0].uvtw";
 connectAttr "polyTweakUV8.out" "pCubeShape67.i";
 connectAttr "polyTweakUV8.uvtk[0]" "pCubeShape67.uvst[0].uvtw";
-connectAttr "groupId244.id" "pCube68Shape.iog.og[0].gid";
-connectAttr ":initialShadingGroup.mwc" "pCube68Shape.iog.og[0].gco";
 connectAttr "polyTweakUV3.out" "pCube68Shape.i";
 connectAttr "polyTweakUV3.uvtk[0]" "pCube68Shape.uvst[0].uvtw";
 connectAttr "polyTweakUV12.out" "pCubeShape68.i";
 connectAttr "polyTweakUV12.uvtk[0]" "pCubeShape68.uvst[0].uvtw";
 connectAttr "polyTweakUV11.out" "pCubeShape70.i";
 connectAttr "polyTweakUV11.uvtk[0]" "pCubeShape70.uvst[0].uvtw";
-connectAttr "groupId247.id" "pCube83Shape.iog.og[0].gid";
-connectAttr ":initialShadingGroup.mwc" "pCube83Shape.iog.og[0].gco";
 connectAttr "polyTweakUV13.out" "pCube83Shape.i";
 connectAttr "polyTweakUV13.uvtk[0]" "pCube83Shape.uvst[0].uvtw";
-connectAttr "groupId246.id" "pCube124Shape.iog.og[0].gid";
-connectAttr ":initialShadingGroup.mwc" "pCube124Shape.iog.og[0].gco";
 connectAttr "polyTweakUV7.out" "pCube124Shape.i";
 connectAttr "polyTweakUV7.uvtk[0]" "pCube124Shape.uvst[0].uvtw";
 connectAttr "polyTweakUV2.out" "Table.i";
 connectAttr "polyTweakUV2.uvtk[0]" "Table.uvst[0].uvtw";
-connectAttr "groupId245.id" "pCube126Shape.iog.og[0].gid";
-connectAttr ":initialShadingGroup.mwc" "pCube126Shape.iog.og[0].gco";
 connectAttr "polyTweakUV4.out" "pCube126Shape.i";
 connectAttr "polyTweakUV4.uvtk[0]" "pCube126Shape.uvst[0].uvtw";
-connectAttr "Sofa1:groupId24.id" "Sofa1:polySurface3Shape.iog.og[0].gid";
-connectAttr ":initialShadingGroup.mwc" "Sofa1:polySurface3Shape.iog.og[0].gco";
 connectAttr "polyMapCut14.out" "Sofa1:polySurface3Shape.i";
 connectAttr "polyTweakUV10.uvtk[0]" "Sofa1:polySurface3Shape.uvst[0].uvtw";
 connectAttr "polyTweakUV5.out" "pCubeShape125.i";
@@ -6921,12 +6373,24 @@ relationship "link" ":lightLinker1" "standardSurface2SG.message" ":defaultLightS
 relationship "link" ":lightLinker1" "Surface1SG.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "Surface2SG.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "lambert2SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "openPBRSurface1SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "openPBRSurface2SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "openPBRSurface3SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "openPBRSurface4SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "openPBRSurface5SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "openPBRSurface6SG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "standardSurface2SG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "Surface1SG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "Surface2SG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "lambert2SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "openPBRSurface1SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "openPBRSurface2SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "openPBRSurface3SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "openPBRSurface4SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "openPBRSurface5SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "openPBRSurface6SG.message" ":defaultLightSet.message";
 connectAttr "layerManager.dli[0]" "defaultLayer.id";
 connectAttr "renderLayerManager.rlmi[0]" "defaultRenderLayer.rlid";
 connectAttr "Sofa1RNfosterParent1.msg" "Sofa1RN.fp";
@@ -6954,7 +6418,6 @@ connectAttr "place2dTexture1.o" "file1.uv";
 connectAttr "place2dTexture1.ofs" "file1.fs";
 connectAttr "file2.oc" "standardSurface2.bc";
 connectAttr "standardSurface2.oc" "standardSurface2SG.ss";
-connectAttr "Table.iog" "standardSurface2SG.dsm" -na;
 connectAttr "standardSurface2SG.msg" "materialInfo1.sg";
 connectAttr "standardSurface2.msg" "materialInfo1.m";
 connectAttr "file2.msg" "materialInfo1.t" -na;
@@ -7002,18 +6465,12 @@ connectAttr "polyMapCut6.out" "polyMapCut7.ip";
 connectAttr "polyMapCut7.out" "polyTweakUV1.ip";
 connectAttr "polyTweakUV1.out" "polyMapCut8.ip";
 connectAttr "polyMapCut8.out" "polyTweakUV2.ip";
-connectAttr "groupParts2.og" "polyMapCut3.ip";
+connectAttr "polySurfaceShape2.o" "polyMapCut3.ip";
 connectAttr "polyMapCut3.out" "polyMapCut5.ip";
-connectAttr "polySurfaceShape2.o" "groupParts2.ig";
-connectAttr "groupId243.id" "groupParts2.gi";
-connectAttr "groupParts3.og" "polyMapCut9.ip";
-connectAttr "polySurfaceShape3.o" "groupParts3.ig";
-connectAttr "groupId244.id" "groupParts3.gi";
+connectAttr "polySurfaceShape3.o" "polyMapCut9.ip";
 connectAttr "polyMapCut9.out" "polyMapCut10.ip";
 connectAttr "polyMapCut10.out" "polyTweakUV3.ip";
-connectAttr "groupParts4.og" "polyMapCut11.ip";
-connectAttr "polySurfaceShape4.o" "groupParts4.ig";
-connectAttr "groupId245.id" "groupParts4.gi";
+connectAttr "polySurfaceShape4.o" "polyMapCut11.ip";
 connectAttr "polyMapCut11.out" "polyMapCut12.ip";
 connectAttr "polyMapCut12.out" "polyMapCut13.ip";
 connectAttr "polyMapCut13.out" "polyTweakUV4.ip";
@@ -7023,12 +6480,10 @@ connectAttr "polySurfaceShape6.o" "polyAutoProj2.ip";
 connectAttr "pCubeShape129.wm" "polyAutoProj2.mp";
 connectAttr "polySurfaceShape7.o" "polyAutoProj3.ip";
 connectAttr "pCubeShape70.wm" "polyAutoProj3.mp";
-connectAttr "Sofa1:groupParts2.og" "polyAutoProj4.ip";
+connectAttr "Sofa1:polySurfaceShape2.o" "polyAutoProj4.ip";
 connectAttr "Sofa1:polySurface3Shape.wm" "polyAutoProj4.mp";
-connectAttr "groupParts5.og" "polyAutoProj5.ip";
+connectAttr "polySurfaceShape8.o" "polyAutoProj5.ip";
 connectAttr "pCube124Shape.wm" "polyAutoProj5.mp";
-connectAttr "polySurfaceShape8.o" "groupParts5.ig";
-connectAttr "groupId246.id" "groupParts5.gi";
 connectAttr "polyAutoProj1.out" "polyTweakUV5.ip";
 connectAttr "polyAutoProj2.out" "polyTweakUV6.ip";
 connectAttr "polyAutoProj5.out" "polyTweakUV7.ip";
@@ -7036,17 +6491,15 @@ connectAttr "polySurfaceShape9.o" "polyAutoProj6.ip";
 connectAttr "pCubeShape67.wm" "polyAutoProj6.mp";
 connectAttr "polyAutoProj6.out" "polyTweakUV8.ip";
 connectAttr "polyMapCut5.out" "polyAutoProj7.ip";
-connectAttr "pCube38Shape.wm" "polyAutoProj7.mp";
+connectAttr "FloorShape.wm" "polyAutoProj7.mp";
 connectAttr "polyAutoProj7.out" "polyTweakUV9.ip";
 connectAttr "polyAutoProj4.out" "polyTweakUV10.ip";
 connectAttr "polyAutoProj3.out" "polyTweakUV11.ip";
 connectAttr "polySurfaceShape10.o" "polyAutoProj8.ip";
 connectAttr "pCubeShape68.wm" "polyAutoProj8.mp";
 connectAttr "polyAutoProj8.out" "polyTweakUV12.ip";
-connectAttr "groupParts6.og" "polyAutoProj9.ip";
+connectAttr "polySurfaceShape11.o" "polyAutoProj9.ip";
 connectAttr "pCube83Shape.wm" "polyAutoProj9.mp";
-connectAttr "polySurfaceShape11.o" "groupParts6.ig";
-connectAttr "groupId247.id" "groupParts6.gi";
 connectAttr "polyAutoProj9.out" "polyTweakUV13.ip";
 connectAttr "Potted_Plant1RNfosterParent1.msg" "Potted_Plant1RN.fp";
 connectAttr "Potted_Plant1:polySurfaceShape1.o" "polyAutoProj10.ip";
@@ -7059,71 +6512,306 @@ connectAttr "lambert2.msg" "materialInfo4.m";
 connectAttr "checker1.msg" "materialInfo4.t" -na;
 connectAttr "place2dTexture3.o" "checker1.uv";
 connectAttr "place2dTexture3.ofs" "checker1.fs";
-connectAttr "Sofa1:polySurfaceShape2.o" "Sofa1:groupParts2.ig";
-connectAttr "Sofa1:groupId24.id" "Sofa1:groupParts2.gi";
-connectAttr "place2dTexture3.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[0].dn"
+connectAttr "WoodFloor064_2K_JPG_Color_1.oc" "WoodFloor.bc";
+connectAttr "WoodFloor.oc" "openPBRSurface1SG.ss";
+connectAttr "FloorShape.iog" "openPBRSurface1SG.dsm" -na;
+connectAttr "pCubeShape4.iog" "openPBRSurface1SG.dsm" -na;
+connectAttr "openPBRSurface1SG.msg" "materialInfo5.sg";
+connectAttr "WoodFloor.msg" "materialInfo5.m";
+connectAttr "WoodFloor064_2K_JPG_Color_1.msg" "materialInfo5.t" -na;
+connectAttr ":defaultColorMgtGlobals.cme" "WoodFloor064_2K_JPG_Color_1.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "WoodFloor064_2K_JPG_Color_1.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "WoodFloor064_2K_JPG_Color_1.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "WoodFloor064_2K_JPG_Color_1.ws";
+connectAttr "place2dTexture4.c" "WoodFloor064_2K_JPG_Color_1.c";
+connectAttr "place2dTexture4.tf" "WoodFloor064_2K_JPG_Color_1.tf";
+connectAttr "place2dTexture4.rf" "WoodFloor064_2K_JPG_Color_1.rf";
+connectAttr "place2dTexture4.mu" "WoodFloor064_2K_JPG_Color_1.mu";
+connectAttr "place2dTexture4.mv" "WoodFloor064_2K_JPG_Color_1.mv";
+connectAttr "place2dTexture4.s" "WoodFloor064_2K_JPG_Color_1.s";
+connectAttr "place2dTexture4.wu" "WoodFloor064_2K_JPG_Color_1.wu";
+connectAttr "place2dTexture4.wv" "WoodFloor064_2K_JPG_Color_1.wv";
+connectAttr "place2dTexture4.re" "WoodFloor064_2K_JPG_Color_1.re";
+connectAttr "place2dTexture4.of" "WoodFloor064_2K_JPG_Color_1.of";
+connectAttr "place2dTexture4.r" "WoodFloor064_2K_JPG_Color_1.ro";
+connectAttr "place2dTexture4.n" "WoodFloor064_2K_JPG_Color_1.n";
+connectAttr "place2dTexture4.vt1" "WoodFloor064_2K_JPG_Color_1.vt1";
+connectAttr "place2dTexture4.vt2" "WoodFloor064_2K_JPG_Color_1.vt2";
+connectAttr "place2dTexture4.vt3" "WoodFloor064_2K_JPG_Color_1.vt3";
+connectAttr "place2dTexture4.vc1" "WoodFloor064_2K_JPG_Color_1.vc1";
+connectAttr "place2dTexture4.o" "WoodFloor064_2K_JPG_Color_1.uv";
+connectAttr "place2dTexture4.ofs" "WoodFloor064_2K_JPG_Color_1.fs";
+connectAttr ":defaultColorMgtGlobals.cme" "Bricks085_2K_JPG_Color_1.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "Bricks085_2K_JPG_Color_1.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "Bricks085_2K_JPG_Color_1.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "Bricks085_2K_JPG_Color_1.ws";
+connectAttr "place2dTexture5.c" "Bricks085_2K_JPG_Color_1.c";
+connectAttr "place2dTexture5.tf" "Bricks085_2K_JPG_Color_1.tf";
+connectAttr "place2dTexture5.rf" "Bricks085_2K_JPG_Color_1.rf";
+connectAttr "place2dTexture5.mu" "Bricks085_2K_JPG_Color_1.mu";
+connectAttr "place2dTexture5.mv" "Bricks085_2K_JPG_Color_1.mv";
+connectAttr "place2dTexture5.s" "Bricks085_2K_JPG_Color_1.s";
+connectAttr "place2dTexture5.wu" "Bricks085_2K_JPG_Color_1.wu";
+connectAttr "place2dTexture5.wv" "Bricks085_2K_JPG_Color_1.wv";
+connectAttr "place2dTexture5.re" "Bricks085_2K_JPG_Color_1.re";
+connectAttr "place2dTexture5.of" "Bricks085_2K_JPG_Color_1.of";
+connectAttr "place2dTexture5.r" "Bricks085_2K_JPG_Color_1.ro";
+connectAttr "place2dTexture5.n" "Bricks085_2K_JPG_Color_1.n";
+connectAttr "place2dTexture5.vt1" "Bricks085_2K_JPG_Color_1.vt1";
+connectAttr "place2dTexture5.vt2" "Bricks085_2K_JPG_Color_1.vt2";
+connectAttr "place2dTexture5.vt3" "Bricks085_2K_JPG_Color_1.vt3";
+connectAttr "place2dTexture5.vc1" "Bricks085_2K_JPG_Color_1.vc1";
+connectAttr "place2dTexture5.o" "Bricks085_2K_JPG_Color_1.uv";
+connectAttr "place2dTexture5.ofs" "Bricks085_2K_JPG_Color_1.fs";
+connectAttr "Bricks085_2K_JPG_Color_1.oc" "Brick.bc";
+connectAttr "Brick.oc" "openPBRSurface2SG.ss";
+connectAttr "pCube124Shape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "pCube83Shape.iog" "openPBRSurface2SG.dsm" -na;
+connectAttr "openPBRSurface2SG.msg" "materialInfo6.sg";
+connectAttr "Brick.msg" "materialInfo6.m";
+connectAttr "Bricks085_2K_JPG_Color_1.msg" "materialInfo6.t" -na;
+connectAttr ":defaultColorMgtGlobals.cme" "Fabric079_2K_JPG_Color_1.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "Fabric079_2K_JPG_Color_1.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "Fabric079_2K_JPG_Color_1.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "Fabric079_2K_JPG_Color_1.ws";
+connectAttr "place2dTexture6.c" "Fabric079_2K_JPG_Color_1.c";
+connectAttr "place2dTexture6.tf" "Fabric079_2K_JPG_Color_1.tf";
+connectAttr "place2dTexture6.rf" "Fabric079_2K_JPG_Color_1.rf";
+connectAttr "place2dTexture6.mu" "Fabric079_2K_JPG_Color_1.mu";
+connectAttr "place2dTexture6.mv" "Fabric079_2K_JPG_Color_1.mv";
+connectAttr "place2dTexture6.s" "Fabric079_2K_JPG_Color_1.s";
+connectAttr "place2dTexture6.wu" "Fabric079_2K_JPG_Color_1.wu";
+connectAttr "place2dTexture6.wv" "Fabric079_2K_JPG_Color_1.wv";
+connectAttr "place2dTexture6.re" "Fabric079_2K_JPG_Color_1.re";
+connectAttr "place2dTexture6.of" "Fabric079_2K_JPG_Color_1.of";
+connectAttr "place2dTexture6.r" "Fabric079_2K_JPG_Color_1.ro";
+connectAttr "place2dTexture6.n" "Fabric079_2K_JPG_Color_1.n";
+connectAttr "place2dTexture6.vt1" "Fabric079_2K_JPG_Color_1.vt1";
+connectAttr "place2dTexture6.vt2" "Fabric079_2K_JPG_Color_1.vt2";
+connectAttr "place2dTexture6.vt3" "Fabric079_2K_JPG_Color_1.vt3";
+connectAttr "place2dTexture6.vc1" "Fabric079_2K_JPG_Color_1.vc1";
+connectAttr "place2dTexture6.o" "Fabric079_2K_JPG_Color_1.uv";
+connectAttr "place2dTexture6.ofs" "Fabric079_2K_JPG_Color_1.fs";
+connectAttr "Fabric079_2K_JPG_Color_1.oc" "Sofa.bc";
+connectAttr "Sofa.oc" "openPBRSurface3SG.ss";
+connectAttr "pCubeShape125.iog" "openPBRSurface3SG.dsm" -na;
+connectAttr "pCubeShape129.iog" "openPBRSurface3SG.dsm" -na;
+connectAttr "Sofa1:polySurface3Shape.iog" "openPBRSurface3SG.dsm" -na;
+connectAttr "openPBRSurface3SG.msg" "materialInfo7.sg";
+connectAttr "Sofa.msg" "materialInfo7.m";
+connectAttr "Fabric079_2K_JPG_Color_1.msg" "materialInfo7.t" -na;
+connectAttr ":defaultColorMgtGlobals.cme" "Wood092_2K_JPG_Color_1.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "Wood092_2K_JPG_Color_1.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "Wood092_2K_JPG_Color_1.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "Wood092_2K_JPG_Color_1.ws";
+connectAttr "place2dTexture7.c" "Wood092_2K_JPG_Color_1.c";
+connectAttr "place2dTexture7.tf" "Wood092_2K_JPG_Color_1.tf";
+connectAttr "place2dTexture7.rf" "Wood092_2K_JPG_Color_1.rf";
+connectAttr "place2dTexture7.mu" "Wood092_2K_JPG_Color_1.mu";
+connectAttr "place2dTexture7.mv" "Wood092_2K_JPG_Color_1.mv";
+connectAttr "place2dTexture7.s" "Wood092_2K_JPG_Color_1.s";
+connectAttr "place2dTexture7.wu" "Wood092_2K_JPG_Color_1.wu";
+connectAttr "place2dTexture7.wv" "Wood092_2K_JPG_Color_1.wv";
+connectAttr "place2dTexture7.re" "Wood092_2K_JPG_Color_1.re";
+connectAttr "place2dTexture7.of" "Wood092_2K_JPG_Color_1.of";
+connectAttr "place2dTexture7.r" "Wood092_2K_JPG_Color_1.ro";
+connectAttr "place2dTexture7.n" "Wood092_2K_JPG_Color_1.n";
+connectAttr "place2dTexture7.vt1" "Wood092_2K_JPG_Color_1.vt1";
+connectAttr "place2dTexture7.vt2" "Wood092_2K_JPG_Color_1.vt2";
+connectAttr "place2dTexture7.vt3" "Wood092_2K_JPG_Color_1.vt3";
+connectAttr "place2dTexture7.vc1" "Wood092_2K_JPG_Color_1.vc1";
+connectAttr "place2dTexture7.o" "Wood092_2K_JPG_Color_1.uv";
+connectAttr "place2dTexture7.ofs" "Wood092_2K_JPG_Color_1.fs";
+connectAttr "Wood092_2K_JPG_Color_1.oc" "wood_tables.bc";
+connectAttr "wood_tables.oc" "openPBRSurface4SG.ss";
+connectAttr "pCube68Shape.iog" "openPBRSurface4SG.dsm" -na;
+connectAttr "pCube126Shape.iog" "openPBRSurface4SG.dsm" -na;
+connectAttr "Table.iog" "openPBRSurface4SG.dsm" -na;
+connectAttr "BaseShape.iog" "openPBRSurface4SG.dsm" -na;
+connectAttr "openPBRSurface4SG.msg" "materialInfo8.sg";
+connectAttr "wood_tables.msg" "materialInfo8.m";
+connectAttr "Wood092_2K_JPG_Color_1.msg" "materialInfo8.t" -na;
+connectAttr ":defaultColorMgtGlobals.cme" "Paper006_2K_JPG_Color_1.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "Paper006_2K_JPG_Color_1.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "Paper006_2K_JPG_Color_1.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "Paper006_2K_JPG_Color_1.ws";
+connectAttr "place2dTexture8.c" "Paper006_2K_JPG_Color_1.c";
+connectAttr "place2dTexture8.tf" "Paper006_2K_JPG_Color_1.tf";
+connectAttr "place2dTexture8.rf" "Paper006_2K_JPG_Color_1.rf";
+connectAttr "place2dTexture8.mu" "Paper006_2K_JPG_Color_1.mu";
+connectAttr "place2dTexture8.mv" "Paper006_2K_JPG_Color_1.mv";
+connectAttr "place2dTexture8.s" "Paper006_2K_JPG_Color_1.s";
+connectAttr "place2dTexture8.wu" "Paper006_2K_JPG_Color_1.wu";
+connectAttr "place2dTexture8.wv" "Paper006_2K_JPG_Color_1.wv";
+connectAttr "place2dTexture8.re" "Paper006_2K_JPG_Color_1.re";
+connectAttr "place2dTexture8.of" "Paper006_2K_JPG_Color_1.of";
+connectAttr "place2dTexture8.r" "Paper006_2K_JPG_Color_1.ro";
+connectAttr "place2dTexture8.n" "Paper006_2K_JPG_Color_1.n";
+connectAttr "place2dTexture8.vt1" "Paper006_2K_JPG_Color_1.vt1";
+connectAttr "place2dTexture8.vt2" "Paper006_2K_JPG_Color_1.vt2";
+connectAttr "place2dTexture8.vt3" "Paper006_2K_JPG_Color_1.vt3";
+connectAttr "place2dTexture8.vc1" "Paper006_2K_JPG_Color_1.vc1";
+connectAttr "place2dTexture8.o" "Paper006_2K_JPG_Color_1.uv";
+connectAttr "place2dTexture8.ofs" "Paper006_2K_JPG_Color_1.fs";
+connectAttr "Paper006_2K_JPG_Color_1.oc" "wall.bc";
+connectAttr "wall.oc" "openPBRSurface5SG.ss";
+connectAttr "WallShape2.iog" "openPBRSurface5SG.dsm" -na;
+connectAttr "openPBRSurface5SG.msg" "materialInfo9.sg";
+connectAttr "wall.msg" "materialInfo9.m";
+connectAttr "Paper006_2K_JPG_Color_1.msg" "materialInfo9.t" -na;
+connectAttr "file3.oc" "city_wall.bc";
+connectAttr "city_wall.oc" "openPBRSurface6SG.ss";
+connectAttr "WallShape1.iog" "openPBRSurface6SG.dsm" -na;
+connectAttr "openPBRSurface6SG.msg" "materialInfo10.sg";
+connectAttr "city_wall.msg" "materialInfo10.m";
+connectAttr "file3.msg" "materialInfo10.t" -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file3.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file3.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file3.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file3.ws";
+connectAttr "place2dTexture9.c" "file3.c";
+connectAttr "place2dTexture9.tf" "file3.tf";
+connectAttr "place2dTexture9.rf" "file3.rf";
+connectAttr "place2dTexture9.mu" "file3.mu";
+connectAttr "place2dTexture9.mv" "file3.mv";
+connectAttr "place2dTexture9.s" "file3.s";
+connectAttr "place2dTexture9.wu" "file3.wu";
+connectAttr "place2dTexture9.wv" "file3.wv";
+connectAttr "place2dTexture9.re" "file3.re";
+connectAttr "place2dTexture9.of" "file3.of";
+connectAttr "place2dTexture9.r" "file3.ro";
+connectAttr "place2dTexture9.n" "file3.n";
+connectAttr "place2dTexture9.vt1" "file3.vt1";
+connectAttr "place2dTexture9.vt2" "file3.vt2";
+connectAttr "place2dTexture9.vt3" "file3.vt3";
+connectAttr "place2dTexture9.vc1" "file3.vc1";
+connectAttr "place2dTexture9.o" "file3.uv";
+connectAttr "place2dTexture9.ofs" "file3.fs";
+connectAttr "Surface2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[0].dn"
 		;
-connectAttr "standardSurface2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[1].dn"
+connectAttr "place2dTexture9.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[1].dn"
 		;
-connectAttr "Surface1SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[2].dn"
+connectAttr "file2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[2].dn"
 		;
-connectAttr "file2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[3].dn"
+connectAttr "openPBRSurface4SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[3].dn"
 		;
-connectAttr "Surface1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[4].dn"
+connectAttr "lambert2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[4].dn"
 		;
-connectAttr "lambert2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[5].dn"
+connectAttr "Fabric079_2K_JPG_Color_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[5].dn"
 		;
-connectAttr "place2dTexture2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[6].dn"
+connectAttr "Bricks085_2K_JPG_Color_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[6].dn"
 		;
-connectAttr "lambert2SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[7].dn"
+connectAttr "checker1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[7].dn"
 		;
-connectAttr "Surface2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[8].dn"
+connectAttr "city_wall.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[8].dn"
 		;
 connectAttr "Surface2SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[9].dn"
 		;
-connectAttr "checker1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[10].dn"
+connectAttr "openPBRSurface3SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[10].dn"
 		;
-connectAttr "standardSurface2SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[11].dn"
+connectAttr "openPBRSurface1SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[11].dn"
 		;
+connectAttr "WoodFloor.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[12].dn"
+		;
+connectAttr "Wood092_2K_JPG_Color_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[13].dn"
+		;
+connectAttr "Sofa.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[14].dn"
+		;
+connectAttr "openPBRSurface5SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[15].dn"
+		;
+connectAttr "Brick.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[16].dn"
+		;
+connectAttr "openPBRSurface6SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[17].dn"
+		;
+connectAttr "openPBRSurface2SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[18].dn"
+		;
+connectAttr "place2dTexture8.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[19].dn"
+		;
+connectAttr "place2dTexture4.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[20].dn"
+		;
+connectAttr "wall.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[21].dn"
+		;
+connectAttr "place2dTexture2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[22].dn"
+		;
+connectAttr "file3.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[23].dn"
+		;
+connectAttr "standardSurface2SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[24].dn"
+		;
+connectAttr "place2dTexture6.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[25].dn"
+		;
+connectAttr "wood_tables.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[26].dn"
+		;
+connectAttr "place2dTexture7.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[27].dn"
+		;
+connectAttr "place2dTexture3.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[28].dn"
+		;
+connectAttr "Surface1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[29].dn"
+		;
+connectAttr "place2dTexture5.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[30].dn"
+		;
+connectAttr "standardSurface2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[31].dn"
+		;
+connectAttr "Surface1SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[32].dn"
+		;
+connectAttr "Paper006_2K_JPG_Color_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[33].dn"
+		;
+connectAttr "lambert2SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[34].dn"
+		;
+connectAttr "WoodFloor064_2K_JPG_Color_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[35].dn"
+		;
+connectAttr ":defaultArnoldDenoiser.msg" ":defaultArnoldRenderOptions.imagers" -na
+		;
+connectAttr ":defaultArnoldDisplayDriver.msg" ":defaultArnoldRenderOptions.drivers"
+		 -na;
+connectAttr ":defaultArnoldFilter.msg" ":defaultArnoldRenderOptions.filt";
+connectAttr ":defaultArnoldDriver.msg" ":defaultArnoldRenderOptions.drvr";
 connectAttr "standardSurface2SG.pa" ":renderPartition.st" -na;
 connectAttr "Surface1SG.pa" ":renderPartition.st" -na;
 connectAttr "Surface2SG.pa" ":renderPartition.st" -na;
 connectAttr "lambert2SG.pa" ":renderPartition.st" -na;
+connectAttr "openPBRSurface1SG.pa" ":renderPartition.st" -na;
+connectAttr "openPBRSurface2SG.pa" ":renderPartition.st" -na;
+connectAttr "openPBRSurface3SG.pa" ":renderPartition.st" -na;
+connectAttr "openPBRSurface4SG.pa" ":renderPartition.st" -na;
+connectAttr "openPBRSurface5SG.pa" ":renderPartition.st" -na;
+connectAttr "openPBRSurface6SG.pa" ":renderPartition.st" -na;
 connectAttr "standardSurface2.msg" ":defaultShaderList1.s" -na;
 connectAttr "Surface1.msg" ":defaultShaderList1.s" -na;
 connectAttr "Surface2.msg" ":defaultShaderList1.s" -na;
 connectAttr "lambert2.msg" ":defaultShaderList1.s" -na;
+connectAttr "WoodFloor.msg" ":defaultShaderList1.s" -na;
+connectAttr "Brick.msg" ":defaultShaderList1.s" -na;
+connectAttr "Sofa.msg" ":defaultShaderList1.s" -na;
+connectAttr "wood_tables.msg" ":defaultShaderList1.s" -na;
+connectAttr "wall.msg" ":defaultShaderList1.s" -na;
+connectAttr "city_wall.msg" ":defaultShaderList1.s" -na;
 connectAttr "place2dTexture1.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "place2dTexture2.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "place2dTexture3.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture4.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture5.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture6.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture7.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture8.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture9.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
+connectAttr "aiAreaLightShape1.ltd" ":lightList1.l" -na;
 connectAttr "file1.msg" ":defaultTextureList1.tx" -na;
 connectAttr "file2.msg" ":defaultTextureList1.tx" -na;
 connectAttr "checker1.msg" ":defaultTextureList1.tx" -na;
+connectAttr "WoodFloor064_2K_JPG_Color_1.msg" ":defaultTextureList1.tx" -na;
+connectAttr "Bricks085_2K_JPG_Color_1.msg" ":defaultTextureList1.tx" -na;
+connectAttr "Fabric079_2K_JPG_Color_1.msg" ":defaultTextureList1.tx" -na;
+connectAttr "Wood092_2K_JPG_Color_1.msg" ":defaultTextureList1.tx" -na;
+connectAttr "Paper006_2K_JPG_Color_1.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file3.msg" ":defaultTextureList1.tx" -na;
 connectAttr "file1.oc" ":openPBR_shader1.bc";
-connectAttr "BaseShape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "WallShape1.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "WallShape2.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "pCubeShape4.iog" ":initialShadingGroup.dsm" -na;
 connectAttr "pCubeShape64.iog" ":initialShadingGroup.dsm" -na;
 connectAttr "pCubeShape66.iog" ":initialShadingGroup.dsm" -na;
 connectAttr "pCubeShape67.iog" ":initialShadingGroup.dsm" -na;
 connectAttr "pCubeShape68.iog" ":initialShadingGroup.dsm" -na;
 connectAttr "pCubeShape70.iog" ":initialShadingGroup.dsm" -na;
 connectAttr "pCubeShape124.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "pCubeShape125.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "pCubeShape129.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "pCube38Shape.iog.og[0]" ":initialShadingGroup.dsm" -na;
-connectAttr "pCube68Shape.iog.og[0]" ":initialShadingGroup.dsm" -na;
-connectAttr "pCube126Shape.iog.og[0]" ":initialShadingGroup.dsm" -na;
-connectAttr "Sofa1:polySurface3Shape.iog.og[0]" ":initialShadingGroup.dsm" -na;
-connectAttr "pCube124Shape.iog.og[0]" ":initialShadingGroup.dsm" -na;
-connectAttr "pCube83Shape.iog.og[0]" ":initialShadingGroup.dsm" -na;
-connectAttr "groupId243.msg" ":initialShadingGroup.gn" -na;
-connectAttr "groupId244.msg" ":initialShadingGroup.gn" -na;
-connectAttr "groupId245.msg" ":initialShadingGroup.gn" -na;
-connectAttr "Sofa1:groupId24.msg" ":initialShadingGroup.gn" -na;
-connectAttr "groupId246.msg" ":initialShadingGroup.gn" -na;
-connectAttr "groupId247.msg" ":initialShadingGroup.gn" -na;
 connectAttr "file1.msg" ":initialMaterialInfo.t" -na;
+connectAttr "aiAreaLight1.iog" ":defaultLightSet.dsm" -na;
 // End of Living Room1.ma
