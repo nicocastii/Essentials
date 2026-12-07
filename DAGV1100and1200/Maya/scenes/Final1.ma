@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: Final1.ma
-//Last modified: Mon, Dec 07, 2026 09:54:22 AM
+//Last modified: Mon, Dec 07, 2026 09:55:03 AM
 //Codeset: 1252
 requires maya "2027";
 requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiImagerDenoiserOidn"
@@ -12,12 +12,12 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26300)";
-fileInfo "UUID" "BF999970-48EC-E6C5-A852-7A889A3D2688";
+fileInfo "UUID" "2A9062DA-4A7B-A22A-9503-E1B8CBD417FA";
 createNode transform -s -n "persp";
 	rename -uid "433F41D0-441A-D6B8-7767-5B8E5FD76B77";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 31.431437754468874 19.652220722151817 -16.871988800313108 ;
-	setAttr ".r" -type "double3" -22.800000000000008 124.5999999998858 0 ;
+	setAttr ".t" -type "double3" 31.535451428164571 28.443640118133811 -5.9225559453071313 ;
+	setAttr ".r" -type "double3" -35.999999999998067 109.79999999988502 0 ;
 	setAttr ".rp" -type "double3" 0 8.8817841970012523e-16 0 ;
 	setAttr ".rpt" -type "double3" -1.0909231302938872e-16 -3.1706825058244457e-16 -1.2874133414396873e-17 ;
 createNode camera -s -n "perspShape" -p "persp";
