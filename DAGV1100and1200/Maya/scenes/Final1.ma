@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: Final1.ma
-//Last modified: Wed, Dec 09, 2026 09:53:15 AM
+//Last modified: Wed, Dec 09, 2026 10:35:11 AM
 //Codeset: 1252
 file -rdi 1 -ns "Table_Final" -rfn "Table_FinalRN" -op "v=0;" -typ "mayaAscii"
 		 "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Table Final.ma";
@@ -8,12 +8,16 @@ file -rdi 1 -ns "Lamp" -rfn "LampRN" -op "v=0;" -typ "mayaAscii" "C:/Users/nicoc
 file -rdi 1 -ns "Desk_Lamp_1" -rfn "Desk_Lamp_1RN" -op "v=0;" -typ "mayaAscii"
 		 "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Desk Lamp 1.ma";
 file -rdi 1 -ns "Column" -rfn "ColumnRN" -op "v=0;" -typ "mayaAscii" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Column.ma";
+file -rdi 1 -ns "Stool" -dr 1 -rfn "StoolRN" -op "v=0;" -typ "mayaAscii" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Stool.ma";
+file -rdi 1 -ns "Stool1" -rfn "StoolRN1" -op "v=0;" -typ "mayaAscii" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Stool.ma";
 file -r -ns "Table_Final" -dr 1 -rfn "Table_FinalRN" -op "v=0;" -typ "mayaAscii"
 		 "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Table Final.ma";
 file -r -ns "Lamp" -dr 1 -rfn "LampRN" -op "v=0;" -typ "mayaAscii" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Lamp.ma";
 file -r -ns "Desk_Lamp_1" -dr 1 -rfn "Desk_Lamp_1RN" -op "v=0;" -typ "mayaAscii"
 		 "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Desk Lamp 1.ma";
 file -r -ns "Column" -dr 1 -rfn "ColumnRN" -op "v=0;" -typ "mayaAscii" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Column.ma";
+file -r -ns "Stool" -dr 1 -rfn "StoolRN" -op "v=0;" -typ "mayaAscii" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Stool.ma";
+file -r -ns "Stool1" -dr 1 -rfn "StoolRN1" -op "v=0;" -typ "mayaAscii" "C:/Users/nicoc/Github/Essentials/DAGV1100and1200/Maya/scenes/Stool.ma";
 requires maya "2027";
 requires "stereoCamera" "10.0";
 requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiSkyDomeLight"
@@ -25,7 +29,7 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26300)";
-fileInfo "UUID" "67B490CB-4D20-A04A-85BF-A0BDFDC44176";
+fileInfo "UUID" "E6157B05-432B-FDC0-6516-24B56DE69E8E";
 createNode transform -s -n "persp";
 	rename -uid "433F41D0-441A-D6B8-7767-5B8E5FD76B77";
 	setAttr ".v" no;
@@ -32896,14 +32900,14 @@ createNode mesh -n "pasted__group13_pasted__pasted__group10_pasted__pasted__past
 	setAttr ".cdvm[0]"  0 1 1;
 createNode transform -n "persp1";
 	rename -uid "631CC2F7-45E1-5F3E-A248-80BDBDD79E13";
-	setAttr ".t" -type "double3" 19.805608517209976 11.57228810279171 1.5417362857645944 ;
-	setAttr ".r" -type "double3" -7.2000000000036266 84.399999999998258 -4.0741701277998769e-15 ;
+	setAttr ".t" -type "double3" 20.563774397149984 8.6863782927084898 6.3174367711844805 ;
+	setAttr ".r" -type "double3" -10.79999999999057 72.79999999999761 0 ;
 	setAttr ".rpt" -type "double3" 2.9429936422736062e-17 -5.084358499245131e-16 -3.5268275979843927e-17 ;
 createNode camera -n "persp1Shape" -p "persp1";
 	rename -uid "4F6E2073-49EE-7D87-4F0F-E49A97E1F009";
 	setAttr -k off ".v";
 	setAttr ".fl" 34.999999999999979;
-	setAttr ".coi" 17.785566891984235;
+	setAttr ".coi" 17.785566891981027;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
@@ -32947,7 +32951,7 @@ createNode aiSkyDomeLight -n "aiSkyDomeLightShape1" -p "aiSkyDomeLight1";
 	setAttr -k off ".v";
 	setAttr ".sc" -type "float3" 0.75 0.85000002 1 ;
 createNode fosterParent -n "Table_FinalRNfosterParent1";
-	rename -uid "1ABA5227-4951-791C-C953-8E82967FDDA9";
+	rename -uid "0DBDE737-4AE9-F3F4-61BF-86AC7A893517";
 createNode transform -n "Table_Final:transform10" -p "Table_FinalRNfosterParent1";
 	rename -uid "F0208602-464A-D2D0-55F8-A386BE1A4028";
 	setAttr ".v" no;
@@ -32994,7 +32998,7 @@ createNode transform -n "Table_Final:transform8" -p "Table_FinalRNfosterParent1"
 	rename -uid "C7D6FE38-4546-62A4-96D7-68AF969F5826";
 	setAttr ".v" no;
 createNode fosterParent -n "LampRNfosterParent1";
-	rename -uid "FB0E924D-44FA-4566-1FF5-AF8D32A43828";
+	rename -uid "C0170B13-49D5-BBA7-8614-81BD4FA852AF";
 createNode transform -n "Lamp:transform2" -p "LampRNfosterParent1";
 	rename -uid "C4939A94-4F02-69B4-FF3F-ECA3A7BA807B";
 	setAttr ".v" no;
@@ -33011,9 +33015,9 @@ createNode transform -n "Lamp:transform1" -p "LampRNfosterParent1";
 	rename -uid "B45A522E-4EE7-08D4-D104-85ACB1F54680";
 	setAttr ".v" no;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "3E41575D-44C9-B650-A71B-65B2B69E3530";
-	setAttr -s 26 ".lnk";
-	setAttr -s 26 ".slnk";
+	rename -uid "5048DF35-458B-B6DF-EAFA-0DA4363CE171";
+	setAttr -s 28 ".lnk";
+	setAttr -s 28 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	rename -uid "16DA458A-49DA-9A21-42C0-77B803AD06D9";
 	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
@@ -33021,16 +33025,16 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "D64E95A2-4F95-58CB-6AFD-849219380EB7";
+	rename -uid "21A97A33-4880-025D-E86D-FB80A81CCBA9";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "17799DDD-4F14-4462-F09B-64B2C8173A88";
+	rename -uid "534B0721-4D6D-948B-45EF-118EDE21DF39";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "A004655C-4F8B-855D-2796-44B0400374F1";
+	rename -uid "4200C9F0-4896-0192-A521-088439409A60";
 createNode displayLayer -n "defaultLayer";
 	rename -uid "CDB71D75-439A-275F-DCED-D4BBDF297FCD";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "FBD65ED9-4ECA-D62C-1B54-48BA80AE0006";
+	rename -uid "F206BADD-4ED2-1C12-6743-23851E6EAA8F";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "E4161BFF-4AED-95C8-CED1-A3AC3B721263";
 	setAttr ".g" yes;
@@ -33550,54 +33554,54 @@ createNode reference -n "Table_FinalRN";
 		2 "|Table_FinalRNfosterParent1|Table_Final:transform10|Table_Final:pCubeShape14" 
 		"instObjGroups.objectGroups[1].objectGrpCompList" " -type \"componentList\" 1 \"f[0:5]\""
 		
-		3 "|Table_FinalRNfosterParent1|Table_Final:transform1|Table_Final:pCubeShape6.instObjGroups" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "Table_Final:polyBevel9.output" "|Table_FinalRNfosterParent1|Table_Final:transform1|Table_Final:pCubeShape6.inMesh" 
-		""
-		3 "|Table_FinalRNfosterParent1|Table_Final:transform15|Table_Final:pSphereShape2.instObjGroups" 
-		":initialShadingGroup.dagSetMembers" "-na"
 		3 "|Table_FinalRNfosterParent1|Table_Final:transform5|Table_Final:pCubeShape7.instObjGroups" 
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "Table_Final:polyBevel6.output" "|Table_FinalRNfosterParent1|Table_Final:transform5|Table_Final:pCubeShape7.inMesh" 
 		""
-		3 "|Table_FinalRNfosterParent1|Table_Final:transform9|Table_Final:pCubeShape10.instObjGroups" 
+		3 "|Table_FinalRNfosterParent1|Table_Final:transform10|Table_Final:pCubeShape14.instObjGroups" 
 		":initialShadingGroup.dagSetMembers" "-na"
-		3 "Table_Final:polyCube5.output" "|Table_FinalRNfosterParent1|Table_Final:transform9|Table_Final:pCubeShape10.inMesh" 
-		""
-		3 "|Table_FinalRNfosterParent1|Table_Final:transform6|Table_Final:pCubeShape9.instObjGroups" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "Table_Final:polyBevel10.output" "|Table_FinalRNfosterParent1|Table_Final:transform6|Table_Final:pCubeShape9.inMesh" 
-		""
-		3 "|Table_FinalRNfosterParent1|Table_Final:transform8|Table_Final:pCubeShape1.instObjGroups" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "Table_Final:polyBevel4.output" "|Table_FinalRNfosterParent1|Table_Final:transform8|Table_Final:pCubeShape1.inMesh" 
-		""
 		3 "|Table_FinalRNfosterParent1|Table_Final:transform7|Table_Final:pCubeShape8.instObjGroups" 
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "Table_Final:polyBevel7.output" "|Table_FinalRNfosterParent1|Table_Final:transform7|Table_Final:pCubeShape8.inMesh" 
-		""
-		3 "|Table_FinalRNfosterParent1|Table_Final:transform14|Table_Final:pCubeShape3.instObjGroups" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "|Table_FinalRNfosterParent1|Table_Final:transform3|Table_Final:pCubeShape5.instObjGroups" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "Table_Final:polyBevel11.output" "|Table_FinalRNfosterParent1|Table_Final:transform3|Table_Final:pCubeShape5.inMesh" 
 		""
 		3 "|Table_FinalRNfosterParent1|Table_Final:transform4|Table_Final:pCubeShape4.instObjGroups" 
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "Table_Final:polyBevel8.output" "|Table_FinalRNfosterParent1|Table_Final:transform4|Table_Final:pCubeShape4.inMesh" 
 		""
+		3 "|Table_FinalRNfosterParent1|Table_Final:transform9|Table_Final:pCubeShape10.instObjGroups" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "Table_Final:polyCube5.output" "|Table_FinalRNfosterParent1|Table_Final:transform9|Table_Final:pCubeShape10.inMesh" 
+		""
+		3 "|Table_FinalRNfosterParent1|Table_Final:transform3|Table_Final:pCubeShape5.instObjGroups" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "Table_Final:polyBevel11.output" "|Table_FinalRNfosterParent1|Table_Final:transform3|Table_Final:pCubeShape5.inMesh" 
+		""
+		3 "|Table_FinalRNfosterParent1|Table_Final:transform11|Table_Final:pCubeShape11.instObjGroups" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "|Table_FinalRNfosterParent1|Table_Final:transform15|Table_Final:pSphereShape2.instObjGroups" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "|Table_FinalRNfosterParent1|Table_Final:transform14|Table_Final:pCubeShape3.instObjGroups" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "|Table_FinalRNfosterParent1|Table_Final:transform2|Table_Final:pCubeShape12.instObjGroups" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "|Table_FinalRNfosterParent1|Table_Final:transform12|Table_Final:pCubeShape13.instObjGroups" 
+		":initialShadingGroup.dagSetMembers" "-na"
 		3 "|Table_FinalRNfosterParent1|Table_Final:transform13|Table_Final:pSphereShape1.instObjGroups" 
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "Table_Final:polySphere1.output" "|Table_FinalRNfosterParent1|Table_Final:transform13|Table_Final:pSphereShape1.inMesh" 
 		""
-		3 "|Table_FinalRNfosterParent1|Table_Final:transform11|Table_Final:pCubeShape11.instObjGroups" 
+		3 "|Table_FinalRNfosterParent1|Table_Final:transform8|Table_Final:pCubeShape1.instObjGroups" 
 		":initialShadingGroup.dagSetMembers" "-na"
-		3 "|Table_FinalRNfosterParent1|Table_Final:transform10|Table_Final:pCubeShape14.instObjGroups" 
+		3 "Table_Final:polyBevel4.output" "|Table_FinalRNfosterParent1|Table_Final:transform8|Table_Final:pCubeShape1.inMesh" 
+		""
+		3 "|Table_FinalRNfosterParent1|Table_Final:transform6|Table_Final:pCubeShape9.instObjGroups" 
 		":initialShadingGroup.dagSetMembers" "-na"
-		3 "|Table_FinalRNfosterParent1|Table_Final:transform12|Table_Final:pCubeShape13.instObjGroups" 
+		3 "Table_Final:polyBevel10.output" "|Table_FinalRNfosterParent1|Table_Final:transform6|Table_Final:pCubeShape9.inMesh" 
+		""
+		3 "|Table_FinalRNfosterParent1|Table_Final:transform1|Table_Final:pCubeShape6.instObjGroups" 
 		":initialShadingGroup.dagSetMembers" "-na"
-		3 "|Table_FinalRNfosterParent1|Table_Final:transform2|Table_Final:pCubeShape12.instObjGroups" 
-		":initialShadingGroup.dagSetMembers" "-na"
+		3 "Table_Final:polyBevel9.output" "|Table_FinalRNfosterParent1|Table_Final:transform1|Table_Final:pCubeShape6.inMesh" 
+		""
 		5 3 "Table_FinalRN" "|Table_FinalRNfosterParent1|Table_Final:transform10|Table_Final:pCubeShape14.instObjGroups.objectGroups[1]" 
 		"Table_FinalRN.placeHolderList[1]" ""
 		5 4 "Table_FinalRN" "|Table_FinalRNfosterParent1|Table_Final:transform10|Table_Final:pCubeShape14.instObjGroups.objectGroups[1].objectGroupId" 
@@ -37292,23 +37296,23 @@ createNode reference -n "LampRN";
 		" -s 2"
 		2 "|LampRNfosterParent1|Lamp:transform2|Lamp:pCubeShape1" "uvSet[0].uvSetName" 
 		" -type \"string\" \"map1\""
-		3 "|LampRNfosterParent1|Lamp:transform3|Lamp:pTorusShape1.instObjGroups" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "Lamp:polyTorus1.output" "|LampRNfosterParent1|Lamp:transform3|Lamp:pTorusShape1.inMesh" 
-		""
 		3 "|LampRNfosterParent1|Lamp:transform5|Lamp:pTorusShape2.instObjGroups" 
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "|LampRNfosterParent1|Lamp:transform1|Lamp:pCylinderShape1.instObjGroups" 
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "Lamp:polyCylinder1.output" "|LampRNfosterParent1|Lamp:transform1|Lamp:pCylinderShape1.inMesh" 
 		""
-		3 "|LampRNfosterParent1|Lamp:transform2|Lamp:pCubeShape1.instObjGroups" ":initialShadingGroup.dagSetMembers" 
-		"-na"
-		3 "Lamp:polyCube1.output" "|LampRNfosterParent1|Lamp:transform2|Lamp:pCubeShape1.inMesh" 
-		""
 		3 "|LampRNfosterParent1|Lamp:transform4|Lamp:pCylinderShape2.instObjGroups" 
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "Lamp:polyCylinder2.output" "|LampRNfosterParent1|Lamp:transform4|Lamp:pCylinderShape2.inMesh" 
+		""
+		3 "|LampRNfosterParent1|Lamp:transform3|Lamp:pTorusShape1.instObjGroups" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "Lamp:polyTorus1.output" "|LampRNfosterParent1|Lamp:transform3|Lamp:pTorusShape1.inMesh" 
+		""
+		3 "|LampRNfosterParent1|Lamp:transform2|Lamp:pCubeShape1.instObjGroups" ":initialShadingGroup.dagSetMembers" 
+		"-na"
+		3 "Lamp:polyCube1.output" "|LampRNfosterParent1|Lamp:transform2|Lamp:pCubeShape1.inMesh" 
 		""
 		5 4 "LampRN" "|LampRNfosterParent1|Lamp:transform2|Lamp:pCubeShape1.inMesh" 
 		"LampRN.placeHolderList[1]" ""
@@ -38696,6 +38700,31 @@ createNode reference -n "ColumnRN";
 		
 		2 "|Column:pCylinder6" "scale" " -type \"double3\" 1.35721998455519621 1.35721998455519621 1.35721998455519621";
 lockNode -l 1 ;
+createNode reference -n "StoolRN";
+	rename -uid "CDA79184-4644-E062-4CDF-7D9075ABFE84";
+	setAttr ".ed" -type "dataReferenceEdits" 
+		"StoolRN"
+		"StoolRN" 2
+		2 "|Stool:pCube13" "translate" " -type \"double3\" 3.75600159878421369 1.09473336060817639 -1.55300554402373736"
+		
+		2 "|Stool:pCube13" "scale" " -type \"double3\" 0.56825657060370571 0.64480936215211593 0.56825657060370571";
+	setAttr ".ptag" -type "string" "";
+lockNode -l 1 ;
+createNode reference -n "sharedReferenceNode";
+	rename -uid "A300DAE8-47D5-5478-D7BB-DDAE2C486FE0";
+	setAttr ".ed" -type "dataReferenceEdits" 
+		"sharedReferenceNode";
+createNode reference -n "StoolRN1";
+	rename -uid "A4D2B8BD-41E4-441C-1197-B0A949CFA3E7";
+	setAttr ".ed" -type "dataReferenceEdits" 
+		"StoolRN1"
+		"StoolRN1" 0
+		"StoolRN1" 2
+		2 "|Stool1:pCube13" "translate" " -type \"double3\" 4.43882101621862102 1.7554346511236576 -0.94344812798386368"
+		
+		2 "|Stool1:pCube13" "scale" " -type \"double3\" 0.5722010802217955 0.5722010802217955 0.5722010802217955";
+	setAttr ".ptag" -type "string" "";
+lockNode -l 1 ;
 select -ne :time1;
 	setAttr ".o" 1;
 	setAttr ".unw" 1;
@@ -38707,19 +38736,19 @@ select -ne :hardwareRenderingGlobals;
 	setAttr ".fprt" yes;
 	setAttr ".rtfm" 1;
 select -ne :renderPartition;
-	setAttr -s 26 ".st";
+	setAttr -s 27 ".st";
 select -ne :renderGlobalsList1;
 select -ne :defaultShaderList1;
-	setAttr -s 24 ".s";
+	setAttr -s 25 ".s";
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
 select -ne :defaultRenderUtilityList1;
-	setAttr -s 7 ".u";
+	setAttr -s 8 ".u";
 select -ne :defaultRenderingList1;
-	setAttr -s 5 ".r";
+	setAttr -s 6 ".r";
 select -ne :lightList1;
 select -ne :defaultTextureList1;
-	setAttr -s 8 ".tx";
+	setAttr -s 9 ".tx";
 select -ne :standardSurface1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
@@ -43797,6 +43826,7 @@ connectAttr "aiStandardSurface6SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo
 		;
 connectAttr "aiStandardSurface13SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[45].dn"
 		;
+connectAttr "sharedReferenceNode.sr" "StoolRN.sr";
 connectAttr "aiStandardSurface1SG.pa" ":renderPartition.st" -na;
 connectAttr "aiStandardSurface2SG.pa" ":renderPartition.st" -na;
 connectAttr "aiStandardSurface3SG.pa" ":renderPartition.st" -na;
